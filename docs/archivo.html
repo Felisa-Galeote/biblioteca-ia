@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src https:; script-src 'self'; connect-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Archivo · Biblioteca IA</title>
+  <link rel="stylesheet" href="estilos.css">
+  
+  <script src="app.js" defer data-raiz=""></script>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1>Biblioteca IA</h1>
+      <p>Novedades sobre herramientas de inteligencia artificial · se actualiza cada viernes</p>
+      <nav class="menu" aria-label="Secciones">
+        <a href="index.html">Esta semana</a>
+        <a href="archivo.html" aria-current="page">Archivo</a>
+        <a href="favoritos.html">★ Favoritos <span id="num-favoritos"></span></a>
+        <input id="buscador" class="oculto" type="search" placeholder="Buscar en todas las novedades…" aria-label="Buscar en todas las novedades" maxlength="80" autocomplete="off">
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <section id="resultados" class="lista oculto" aria-live="polite">
+      <h2 id="resultados-titulo">Resultados</h2>
+      <ul id="resultados-lista"></ul>
+    </section>
+
+    <div id="contenido">
+    
+      <section class="lista archivo">
+        <h2>Archivo de semanas</h2>
+        <ul>
+          
+          <li><div><a href="semanas/2026-12-10.html">Semana del 10 de diciembre de 2026</a><p class="meta">58 novedades</p></div></li>
+          
+        </ul>
+      </section>
+
+    
+    </div>
+  </div>
+</body>
+</html>

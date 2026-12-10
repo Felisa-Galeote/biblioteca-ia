@@ -1,81 +1,34 @@
+{%- macro tarjeta(e, tipo_nombre) -%}
+<article class="tarjeta{% for c in e.categorias %} c-{{ c }}{% endfor %}">
+  <a class="imagen{% if not e.miniatura %} sin-imagen{% endif %}" href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    {% if e.miniatura %}<img src="{{ e.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}{{ e.fuente }}{% endif %}
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">{{ tipo_nombre }}</span>
+      {% for c in e.categorias %}<span class="etiqueta">{{ nombres.get(c, c) }}</span>{% endfor %}
+    </div>
+    <h3><a href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer">{{ e.titulo }}</a></h3>
+    <p class="meta">{{ e.fuente }} · {{ idiomas.get(e.idioma, e.idioma) }}{% if e.fecha %} · {{ e.fecha | fecha_larga }}{% endif %}</p>
+    {% if e.descripcion %}<p class="desc">{{ e.descripcion }}</p>{% endif %}
+    <div class="acciones">
+      {% if e.traduccion %}<a class="traducir" href="{{ e.traduccion }}" target="_blank" rel="noopener noreferrer">Traducir</a>{% endif %}
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="{{ e.enlace }}" data-titulo="{{ e.titulo }}" data-fuente="{{ e.fuente }}">☆</button>
+    </div>
+  </div>
+</article>
+{%- endmacro -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src https:; script-src 'self'; connect-src 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>Biblioteca IA</title>
+  <title>{{ titulo_pagina }} · Biblioteca IA</title>
+  <link rel="stylesheet" href="{{ raiz }}estilos.css">
+  {% if filtros %}
   <style>
-    :root {
-      --fondo: #f6f7fb; --tarjeta: #ffffff; --texto: #1c1f26; --suave: #5d6472; --linea: #e3e6ee;
-      --acento: #5b4bff; --acento-suave: #ecebff; --sombra: 0 1px 2px rgba(20,20,40,.06), 0 4px 16px rgba(20,20,40,.06);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --fondo: #0f1117; --tarjeta: #181b24; --texto: #e8eaf0; --suave: #9aa1b2; --linea: #2a2f3c;
-        --acento: #8c80ff; --acento-suave: #262342; --sombra: 0 1px 2px rgba(0,0,0,.4);
-      }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo);
-           color: var(--texto); line-height: 1.5; }
-    .contenedor { max-width: 1100px; margin: 0 auto; padding: 0 20px 64px; }
-
-    header { background: linear-gradient(135deg, #5b4bff 0%, #9b5bff 55%, #ff6fa8 100%); color: #fff;
-             padding: 40px 20px 36px; }
-    header .contenedor { padding-bottom: 0; }
-    header h1 { margin: 0; font-size: 2.2rem; letter-spacing: -.02em; }
-    header p { margin: 6px 0 0; opacity: .92; }
-
-    .filtro { position: absolute; opacity: 0; pointer-events: none; }
-    nav { position: sticky; top: 0; z-index: 2; background: var(--fondo); padding: 14px 0;
-          border-bottom: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px; }
-    nav label { cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--linea);
-                background: var(--tarjeta); font-size: .9rem; user-select: none; white-space: nowrap; }
-    nav label:hover { border-color: var(--acento); }
-    nav label span { color: var(--suave); margin-left: 4px; font-size: .8rem; }
-    .filtro:focus-visible + label, nav label:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-
-    .semana h2 { margin: 40px 0 16px; font-size: 1.3rem; }
-    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-
-    .tarjeta { background: var(--tarjeta); border-radius: 12px; overflow: hidden; box-shadow: var(--sombra);
-               border: 1px solid var(--linea); display: flex; flex-direction: column; transition: transform .15s; }
-    .tarjeta:hover { transform: translateY(-2px); }
-    .imagen { display: block; height: 96px; background: var(--acento-suave); overflow: hidden; }
-    .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .sin-imagen { display: flex; align-items: center; justify-content: center; font-size: .95rem;
-                  font-weight: 700; color: var(--acento); padding: 12px; text-align: center; }
-    .cuerpo { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
-    .etiqueta { font-size: .68rem; padding: 1px 7px; border-radius: 999px; background: var(--acento-suave);
-                color: var(--acento); font-weight: 600; }
-    .etiqueta.tipo { background: transparent; border: 1px solid var(--linea); color: var(--suave); }
-    .tarjeta h3 { margin: 0; font-size: .92rem; line-height: 1.3; }
-    .tarjeta h3 a { color: var(--texto); text-decoration: none; }
-    .tarjeta h3 a:hover { color: var(--acento); }
-    .meta { color: var(--suave); font-size: .76rem; margin: 0; }
-    .desc { margin: 0; font-size: .82rem; color: var(--suave); display: -webkit-box; -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical; overflow: hidden; }
-    .vacio { color: var(--suave); margin-top: 40px; }
-
-    .top { margin-top: 28px; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px;
-           box-shadow: var(--sombra); padding: 16px 18px; }
-    .top h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    .top ol { list-style: none; margin: 0; padding: 0; display: grid;
-              grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px 20px; }
-    .top li { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .puesto { font-weight: 800; color: var(--acento); width: 1.6em; text-align: right; flex: none; }
-    .top img { width: 80px; height: 45px; object-fit: cover; border-radius: 6px; flex: none;
-               background: var(--acento-suave); }
-    .top .datos { min-width: 0; }
-    .top a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .88rem; display: block;
-             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top a:hover { color: var(--acento); }
-    .top .meta { font-size: .74rem; }
-    body:not(:has(#f-todas:checked)) .top { display: none; }
-
     body:has(#f-todas:checked) label[for="f-todas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
     body:has(#f-todas:checked) label[for="f-todas"] span { color: #fff; }
     {% for f in filtros %}
@@ -85,71 +38,94 @@
     body:has(#f-{{ f.id }}:checked) .semana:not(:has(.c-{{ f.id }})) { display: none; }
     {% endfor %}
   </style>
+  {% endif %}
+  <script src="{{ raiz }}app.js" defer data-raiz="{{ raiz }}"></script>
 </head>
 <body>
   <header>
     <div class="contenedor">
       <h1>Biblioteca IA</h1>
       <p>Novedades sobre herramientas de inteligencia artificial · se actualiza cada viernes</p>
+      <nav class="menu" aria-label="Secciones">
+        <a href="{{ raiz }}index.html"{% if pagina == 'inicio' %} aria-current="page"{% endif %}>Esta semana</a>
+        <a href="{{ raiz }}archivo.html"{% if pagina in ('archivo', 'semana') %} aria-current="page"{% endif %}>Archivo</a>
+        <a href="{{ raiz }}favoritos.html"{% if pagina == 'favoritos' %} aria-current="page"{% endif %}>★ Favoritos <span id="num-favoritos"></span></a>
+        <input id="buscador" class="oculto" type="search" placeholder="Buscar en todas las novedades…" aria-label="Buscar en todas las novedades" maxlength="80" autocomplete="off">
+      </nav>
     </div>
   </header>
 
   <div class="contenedor">
-    <input class="filtro" type="radio" name="filtro" id="f-todas" checked>
-    {% for f in filtros if f.total %}
-    <input class="filtro" type="radio" name="filtro" id="f-{{ f.id }}">
-    {% endfor %}
-
-    <nav aria-label="Categorías">
-      <label for="f-todas">Todas<span>{{ total }}</span></label>
-      {% for f in filtros if f.total %}
-      <label for="f-{{ f.id }}">{{ f.nombre }}<span>{{ f.total }}</span></label>
-      {% endfor %}
-    </nav>
-
-    {% if top %}
-    <section class="top" aria-labelledby="titulo-top">
-      <h2 id="titulo-top">Top {{ top | length }} vídeos más vistos de la semana</h2>
-      <ol>
-        {% for e in top %}
-        <li>
-          <span class="puesto">{{ loop.index }}</span>
-          {% if e.miniatura %}<img src="{{ e.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
-          <div class="datos">
-            <a href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer" title="{{ e.titulo }}">{{ e.titulo }}</a>
-            <p class="meta">{{ e.fuente }} · {{ e.vistas | vistas_texto }}</p>
-          </div>
-        </li>
-        {% endfor %}
-      </ol>
+    <section id="resultados" class="lista oculto" aria-live="polite">
+      <h2 id="resultados-titulo">Resultados</h2>
+      <ul id="resultados-lista"></ul>
     </section>
-    {% endif %}
 
-    {% for semana in semanas %}
-    <section class="semana">
-      <h2>{{ semana.titulo }}</h2>
-      <div class="rejilla">
-        {% for grupo in semana.grupos %}{% for e in grupo.elementos %}
-        <article class="tarjeta{% for c in e.categorias %} c-{{ c }}{% endfor %}">
-          <a class="imagen{% if not e.miniatura %} sin-imagen{% endif %}" href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-            {% if e.miniatura %}<img src="{{ e.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}{{ e.fuente }}{% endif %}
-          </a>
-          <div class="cuerpo">
-            <div class="etiquetas">
-              <span class="etiqueta tipo">{{ grupo.nombre }}</span>
-              {% for c in e.categorias %}<span class="etiqueta">{{ nombres.get(c, c) }}</span>{% endfor %}
-            </div>
-            <h3><a href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer">{{ e.titulo }}</a></h3>
-            <p class="meta">{{ e.fuente }} · {{ idiomas.get(e.idioma, e.idioma) }}{% if e.fecha %} · {{ e.fecha | fecha_larga }}{% endif %}</p>
-            {% if e.descripcion %}<p class="desc">{{ e.descripcion }}</p>{% endif %}
-          </div>
-        </article>
-        {% endfor %}{% endfor %}
-      </div>
-    </section>
+    <div id="contenido">
+    {% if pagina == 'archivo' %}
+      <section class="lista archivo">
+        <h2>Archivo de semanas</h2>
+        <ul>
+          {% for s in archivo %}
+          <li><div><a href="semanas/{{ s.fecha }}.html">{{ s.titulo }}</a><p class="meta">{{ s.total }} novedades</p></div></li>
+          {% else %}
+          <li>Todavía no hay semanas guardadas.</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+    {% elif pagina == 'favoritos' %}
+      <section class="lista">
+        <h2>Tus favoritos</h2>
+        <p class="meta">Se guardan solo en este navegador. Pulsa la estrella de cualquier novedad para añadirla.</p>
+        <noscript><p>Para ver tus favoritos hay que tener JavaScript activado.</p></noscript>
+        <ul id="lista-favoritos"></ul>
+      </section>
+
     {% else %}
-    <p class="vacio">Todavía no hay novedades. La primera actualización llegará el viernes.</p>
-    {% endfor %}
+      {% if filtros %}
+      <input class="filtro" type="radio" name="filtro" id="f-todas" checked>
+      {% for f in filtros if f.total %}
+      <input class="filtro" type="radio" name="filtro" id="f-{{ f.id }}">
+      {% endfor %}
+      <nav class="categorias" aria-label="Categorías">
+        <label for="f-todas">Todas<span>{{ total }}</span></label>
+        {% for f in filtros if f.total %}
+        <label for="f-{{ f.id }}">{{ f.nombre }}<span>{{ f.total }}</span></label>
+        {% endfor %}
+      </nav>
+      {% endif %}
+
+      {% if top %}
+      <section class="top" aria-labelledby="titulo-top">
+        <h2 id="titulo-top">Top {{ top | length }} vídeos más vistos de la semana</h2>
+        <ol>
+          {% for e in top %}
+          <li>
+            <span class="puesto">{{ loop.index }}</span>
+            {% if e.miniatura %}<img src="{{ e.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+            <div class="datos">
+              <a href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer" title="{{ e.titulo }}">{{ e.titulo }}</a>
+              <p class="meta">{{ e.fuente }} · {{ e.vistas | vistas_texto }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% for semana in semanas %}
+      <section class="semana">
+        <h2>{{ semana.titulo }}</h2>
+        <div class="rejilla">
+          {% for grupo in semana.grupos %}{% for e in grupo.elementos %}{{ tarjeta(e, grupo.nombre) }}{% endfor %}{% endfor %}
+        </div>
+      </section>
+      {% else %}
+      <p class="vacio">Todavía no hay novedades. La primera actualización llegará el viernes.</p>
+      {% endfor %}
+    {% endif %}
+    </div>
   </div>
 </body>
 </html>

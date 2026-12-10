@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src https:; script-src 'self'; connect-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Favoritos · Biblioteca IA</title>
+  <link rel="stylesheet" href="estilos.css">
+  
+  <script src="app.js" defer data-raiz=""></script>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1>Biblioteca IA</h1>
+      <p>Novedades sobre herramientas de inteligencia artificial · se actualiza cada viernes</p>
+      <nav class="menu" aria-label="Secciones">
+        <a href="index.html">Esta semana</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="favoritos.html" aria-current="page">★ Favoritos <span id="num-favoritos"></span></a>
+        <input id="buscador" class="oculto" type="search" placeholder="Buscar en todas las novedades…" aria-label="Buscar en todas las novedades" maxlength="80" autocomplete="off">
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <section id="resultados" class="lista oculto" aria-live="polite">
+      <h2 id="resultados-titulo">Resultados</h2>
+      <ul id="resultados-lista"></ul>
+    </section>
+
+    <div id="contenido">
+    
+      <section class="lista">
+        <h2>Tus favoritos</h2>
+        <p class="meta">Se guardan solo en este navegador. Pulsa la estrella de cualquier novedad para añadirla.</p>
+        <noscript><p>Para ver tus favoritos hay que tener JavaScript activado.</p></noscript>
+        <ul id="lista-favoritos"></ul>
+      </section>
+
+    
+    </div>
+  </div>
+</body>
+</html>

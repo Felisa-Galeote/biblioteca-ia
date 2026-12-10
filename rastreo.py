@@ -12,7 +12,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import parse_qs, quote, urljoin, urlparse
 
 import feedparser
 from bs4 import BeautifulSoup
@@ -293,6 +293,11 @@ def vistas_texto(n: int) -> str:
 
 # ---------- web ----------
 
+def url_traduccion(enlace: str) -> str:
+    """Abre el artículo con el traductor de Google (inglés a español)."""
+    return "https://translate.google.com/translate?sl=en&tl=es&u=" + quote(enlace, safe="")
+
+
 def agrupar(elementos: list[dict]) -> list[dict]:
     """Agrupa por semana (más reciente primero) y, dentro, por tipo."""
     semanas: dict[str, list[dict]] = {}
@@ -306,12 +311,24 @@ def agrupar(elementos: list[dict]) -> list[dict]:
             del_tipo.sort(key=lambda e: e["fecha"] or e["semana"], reverse=True)
             if del_tipo:
                 grupos.append({"nombre": nombre, "elementos": del_tipo})
-        resultado.append({"titulo": f"Semana del {fecha_larga(semana)}", "grupos": grupos})
+        resultado.append({"fecha": semana, "titulo": f"Semana del {fecha_larga(semana)}",
+                          "total": len(semanas[semana]), "grupos": grupos})
     return resultado
+
+
+def _filtros(elementos: list[dict], compiladas: list[dict]) -> list[dict]:
+    filtros = [{"id": c["id"], "nombre": c["nombre"],
+                "total": sum(c["id"] in e["categorias"] for e in elementos)}
+               for c in compiladas]
+    otros = sum("otros" in e["categorias"] for e in elementos)
+    if otros:
+        filtros.append({"id": "otros", "nombre": "Otros", "total": otros})
+    return filtros
 
 
 def generar_web(elementos: list[dict], destino: Path | None = None,
                 categorias: list[dict] | None = None) -> Path:
+    """Genera la web: esta semana, una página por semana, archivo, favoritos y datos del buscador."""
     destino = destino or CARPETA_WEB
     if categorias is None:
         categorias = _leer_json(ARCHIVO_CATEGORIAS, [])
@@ -321,28 +338,56 @@ def generar_web(elementos: list[dict], destino: Path | None = None,
     for e in elementos:
         if not enlace_seguro(e.get("enlace")) or es_short(e):
             continue
-        preparados.append(dict(e, categorias=clasificar(e, compiladas), miniatura=miniatura(e)))
+        traduccion = url_traduccion(e["enlace"]) if e.get("idioma") == "en" and e.get("tipo") != "video" else None
+        preparados.append(dict(e, categorias=clasificar(e, compiladas), miniatura=miniatura(e),
+                               traduccion=traduccion))
 
-    filtros = [{"id": c["id"], "nombre": c["nombre"],
-                "total": sum(c["id"] in e["categorias"] for e in preparados)}
-               for c in compiladas]
-    otros = sum("otros" in e["categorias"] for e in preparados)
-    if otros:
-        filtros.append({"id": "otros", "nombre": "Otros", "total": otros})
-    nombres = {f["id"]: f["nombre"] for f in filtros}
+    nombres = {c["id"]: c["nombre"] for c in compiladas}
+    nombres["otros"] = "Otros"
+    semanas = agrupar(preparados)
 
     entorno = Environment(loader=FileSystemLoader(CARPETA_PLANTILLAS), autoescape=True)
     entorno.filters["fecha_larga"] = fecha_larga
     entorno.filters["vistas_texto"] = vistas_texto
     plantilla = entorno.get_template("index.html.j2")
-    html = plantilla.render(semanas=agrupar(preparados), idiomas=IDIOMAS, filtros=filtros,
-                            nombres=nombres, total=len(preparados),
-                            top=top_videos(preparados))
+    comun = {"idiomas": IDIOMAS, "nombres": nombres}
+
+    def escribir(ruta: Path, **contexto) -> None:
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(plantilla.render(**comun, **contexto), encoding="utf-8")
+
     destino.mkdir(parents=True, exist_ok=True)
     (destino / ".nojekyll").write_text("", encoding="utf-8")
-    salida = destino / "index.html"
-    salida.write_text(html, encoding="utf-8")
-    return salida
+    for estatico in ("estilos.css", "app.js"):
+        (destino / estatico).write_text((CARPETA_PLANTILLAS / estatico).read_text(encoding="utf-8"),
+                                        encoding="utf-8")
+
+    # Portada: solo la última semana, con el Top 10.
+    ultima = semanas[:1]
+    de_la_ultima = [e for e in preparados if ultima and e["semana"] == ultima[0]["fecha"]]
+    escribir(destino / "index.html", pagina="inicio", raiz="", titulo_pagina="Esta semana",
+             semanas=ultima, filtros=_filtros(de_la_ultima, compiladas), total=len(de_la_ultima),
+             top=top_videos(preparados))
+
+    # Una página por semana, para el archivo.
+    for semana in semanas:
+        de_esta = [e for e in preparados if e["semana"] == semana["fecha"]]
+        escribir(destino / "semanas" / f"{semana['fecha']}.html", pagina="semana", raiz="../",
+                 titulo_pagina=semana["titulo"], semanas=[semana],
+                 filtros=_filtros(de_esta, compiladas), total=len(de_esta), top=[])
+
+    escribir(destino / "archivo.html", pagina="archivo", raiz="", titulo_pagina="Archivo",
+             archivo=semanas, semanas=[], filtros=[], total=0, top=[])
+    escribir(destino / "favoritos.html", pagina="favoritos", raiz="", titulo_pagina="Favoritos",
+             semanas=[], filtros=[], total=0, top=[])
+
+    # Datos para el buscador (solo lo necesario).
+    busqueda = [{"titulo": e["titulo"], "enlace": e["enlace"], "descripcion": e.get("descripcion", ""),
+                 "fuente": e["fuente"], "idioma": e["idioma"], "tipo": e["tipo"],
+                 "semana_texto": f"Semana del {fecha_larga(e['semana'])}"}
+                for e in sorted(preparados, key=lambda e: (e["semana"], e["fecha"] or ""), reverse=True)]
+    (destino / "datos.json").write_text(json.dumps(busqueda, ensure_ascii=False), encoding="utf-8")
+    return destino / "index.html"
 
 
 # ---------- programa ----------

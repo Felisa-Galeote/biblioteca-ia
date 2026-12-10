@@ -9,6 +9,14 @@ Web que reúne cada semana vídeos, noticias y artículos sobre herramientas de 
 3. Guarda los resultados en `datos/` y genera la web en `docs/`, que publica GitHub Pages.
 4. El robot de `.github/workflows/semanal.yml` hace todo esto automáticamente cada viernes a las 06:00 UTC.
 
+## Qué tiene la web
+
+- **Esta semana** (`docs/index.html`): las novedades de la última semana, el Top 10 de vídeos más vistos y botones por categoría.
+- **Archivo** (`docs/archivo.html` y `docs/semanas/`): una página por cada semana anterior.
+- **Buscador**: busca en todas las semanas (lee `docs/datos.json`).
+- **Favoritos**: la estrella de cada novedad la guarda solo en tu navegador; no se envía a ningún sitio.
+- **Traducir**: en artículos en inglés, abre la página con el traductor de Google.
+
 ## Añadir o quitar una fuente
 
 Edita `fuentes.json`. Cada fuente tiene un nombre, un tipo (`video`, `noticia` o `blog`), un idioma (`es` o `en`), la dirección de su RSS y si hay que filtrarla por palabras clave (`filtrar`).

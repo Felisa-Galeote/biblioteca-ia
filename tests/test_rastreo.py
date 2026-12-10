@@ -273,3 +273,31 @@ def test_fuente_con_muchas_entradas_no_repite():
     vistos = {}
     assert len(rastreo.seleccionar_nuevos(elementos, fuente, vistos, HOY)) == len(elementos)
     assert rastreo.seleccionar_nuevos(elementos, fuente, vistos, HOY) == []
+
+
+def test_web_completa_archivo_favoritos_buscador_y_traducir(tmp_path):
+    elementos = [
+        _video(1, 100, semana="2026-12-04"),
+        {"fuente": "OpenAI", "tipo": "blog", "idioma": "en", "titulo": "New model",
+         "enlace": "https://openai.com/index/new?a=1&b=2", "descripcion": "Big news", "fecha": None,
+         "semana": "2026-12-11"},
+        {"fuente": "Xataka", "tipo": "noticia", "idioma": "es", "titulo": "Noticia en español",
+         "enlace": "https://www.xataka.com/x", "descripcion": "", "fecha": None, "semana": "2026-12-11"},
+    ]
+    rastreo.generar_web(elementos, tmp_path, CATEGORIAS)
+    portada = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Semana del 11 de diciembre de 2026" in portada
+    assert "Semana del 4 de diciembre de 2026" not in portada  # la portada solo enseña la última
+    traducir = "https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fnew%3Fa%3D1%26b%3D2"
+    assert traducir in portada
+    assert portada.count(">Traducir<") == 1  # el artículo en español no lo lleva
+    archivo = (tmp_path / "archivo.html").read_text(encoding="utf-8")
+    assert 'href="semanas/2026-12-11.html"' in archivo and 'href="semanas/2026-12-04.html"' in archivo
+    semana = (tmp_path / "semanas" / "2026-12-04.html").read_text(encoding="utf-8")
+    assert "Video 1" in semana and 'href="../estilos.css"' in semana
+    assert 'id="lista-favoritos"' in (tmp_path / "favoritos.html").read_text(encoding="utf-8")
+    datos = __import__("json").loads((tmp_path / "datos.json").read_text(encoding="utf-8"))
+    assert [d["titulo"] for d in datos][:1] in (["New model"], ["Noticia en español"])
+    assert len(datos) == 3 and set(datos[0]) == {"titulo", "enlace", "descripcion", "fuente", "idioma",
+                                                  "tipo", "semana_texto"}
+    assert (tmp_path / "app.js").exists() and (tmp_path / "estilos.css").exists()
