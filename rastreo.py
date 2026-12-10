@@ -260,9 +260,11 @@ def seleccionar_nuevos(elementos: list[dict], fuente: dict, vistos: dict,
         sobran = {e["enlace"] for e in sin_fecha[PRIMERA_VEZ_SIN_FECHA:]}
         nuevos = [e for e in nuevos if e["enlace"] not in sobran]
 
-    todos = [e["enlace"] for e in elementos]
-    lista = (ya_vistos or []) + [x for x in todos if x not in conocidos]
-    vistos[fuente["nombre"]] = lista[-MAX_VISTOS_POR_FUENTE:]
+    # Se recuerda todo lo que hay ahora en la fuente y, después, lo anterior.
+    todos = list(dict.fromkeys(e["enlace"] for e in elementos))
+    actuales = set(todos)
+    lista = todos + [x for x in (ya_vistos or []) if x not in actuales]
+    vistos[fuente["nombre"]] = lista[:max(MAX_VISTOS_POR_FUENTE, len(todos))]
     return nuevos
 
 
@@ -378,7 +380,9 @@ def main(hoy: date | None = None) -> int:
             fallos += 1
             continue
         actualizar_vistas(elementos, leidos)
-        nuevos = seleccionar_nuevos(leidos, fuente, vistos, hoy)
+        guardados = {e["enlace"] for e in elementos}
+        nuevos = [e for e in seleccionar_nuevos(leidos, fuente, vistos, hoy)
+                  if e["enlace"] not in guardados]
         for e in nuevos:
             e["semana"] = hoy.isoformat()
         elementos.extend(nuevos)

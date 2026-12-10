@@ -264,3 +264,12 @@ def test_web_muestra_top_solo_si_hay_vistas(tmp_path):
     assert "Top 1 vídeos más vistos" in html and "5.000 vistas" in html
     html = rastreo.generar_web([_video(1, None)], tmp_path, CATEGORIAS).read_text(encoding="utf-8")
     assert "más vistos" not in html
+
+
+def test_fuente_con_muchas_entradas_no_repite():
+    fuente = dict(FUENTE_YT, nombre="Grande", tipo="blog")
+    elementos = [{"titulo": f"Post {i}", "descripcion": "", "enlace": f"https://a.es/{i}",
+                  "fecha": "2026-12-10T00:00:00+00:00"} for i in range(rastreo.MAX_VISTOS_POR_FUENTE + 300)]
+    vistos = {}
+    assert len(rastreo.seleccionar_nuevos(elementos, fuente, vistos, HOY)) == len(elementos)
+    assert rastreo.seleccionar_nuevos(elementos, fuente, vistos, HOY) == []
