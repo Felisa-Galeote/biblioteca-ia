@@ -60,6 +60,22 @@
             -webkit-box-orient: vertical; overflow: hidden; }
     .vacio { color: var(--suave); margin-top: 40px; }
 
+    .top { margin-top: 28px; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px;
+           box-shadow: var(--sombra); padding: 16px 18px; }
+    .top h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .top ol { list-style: none; margin: 0; padding: 0; display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px 20px; }
+    .top li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .puesto { font-weight: 800; color: var(--acento); width: 1.6em; text-align: right; flex: none; }
+    .top img { width: 80px; height: 45px; object-fit: cover; border-radius: 6px; flex: none;
+               background: var(--acento-suave); }
+    .top .datos { min-width: 0; }
+    .top a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .88rem; display: block;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top a:hover { color: var(--acento); }
+    .top .meta { font-size: .74rem; }
+    body:not(:has(#f-todas:checked)) .top { display: none; }
+
     body:has(#f-todas:checked) label[for="f-todas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
     body:has(#f-todas:checked) label[for="f-todas"] span { color: #fff; }
     {% for f in filtros %}
@@ -90,6 +106,24 @@
       <label for="f-{{ f.id }}">{{ f.nombre }}<span>{{ f.total }}</span></label>
       {% endfor %}
     </nav>
+
+    {% if top %}
+    <section class="top" aria-labelledby="titulo-top">
+      <h2 id="titulo-top">Top {{ top | length }} vídeos más vistos de la semana</h2>
+      <ol>
+        {% for e in top %}
+        <li>
+          <span class="puesto">{{ loop.index }}</span>
+          {% if e.miniatura %}<img src="{{ e.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+          <div class="datos">
+            <a href="{{ e.enlace }}" target="_blank" rel="noopener noreferrer" title="{{ e.titulo }}">{{ e.titulo }}</a>
+            <p class="meta">{{ e.fuente }} · {{ e.vistas | vistas_texto }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
 
     {% for semana in semanas %}
     <section class="semana">

@@ -172,6 +172,14 @@ def _fecha_entrada(entrada) -> str | None:
     return datetime(*hora[:6], tzinfo=timezone.utc).isoformat()
 
 
+def _vistas_entrada(entrada) -> int | None:
+    """Visualizaciones que publica YouTube en su RSS (otras fuentes no las dan)."""
+    valor = (entrada.get("media_statistics") or {}).get("views")
+    if isinstance(valor, str) and valor.isdigit():
+        return int(valor)
+    return None
+
+
 def leer_rss(contenido: bytes, fuente: dict) -> list[dict]:
     canal = feedparser.parse(contenido)
     elementos = []
@@ -189,6 +197,7 @@ def leer_rss(contenido: bytes, fuente: dict) -> list[dict]:
             "descripcion": limpiar_texto(entrada.get("summary")),
             "fecha": _fecha_entrada(entrada),
             "imagen": _imagen_entrada(entrada),
+            "vistas": _vistas_entrada(entrada),
         })
     return elementos
 
@@ -257,6 +266,29 @@ def seleccionar_nuevos(elementos: list[dict], fuente: dict, vistos: dict,
     return nuevos
 
 
+def actualizar_vistas(guardados: list[dict], leidos: list[dict]) -> None:
+    """Pone al día las visualizaciones de lo que ya estaba guardado."""
+    por_enlace = {e["enlace"]: e["vistas"] for e in leidos if e.get("vistas") is not None}
+    for e in guardados:
+        if e["enlace"] in por_enlace:
+            e["vistas"] = por_enlace[e["enlace"]]
+
+
+def top_videos(elementos: list[dict], cantidad: int = 10) -> list[dict]:
+    """Los vídeos más vistos de la última semana guardada."""
+    if not elementos:
+        return []
+    ultima = max(e["semana"] for e in elementos)
+    videos = [e for e in elementos if e["semana"] == ultima and e["tipo"] == "video"
+              and isinstance(e.get("vistas"), int)]
+    videos.sort(key=lambda e: e["vistas"], reverse=True)
+    return videos[:cantidad]
+
+
+def vistas_texto(n: int) -> str:
+    return f"{n:,}".replace(",", ".") + (" vista" if n == 1 else " vistas")
+
+
 # ---------- web ----------
 
 def agrupar(elementos: list[dict]) -> list[dict]:
@@ -299,9 +331,11 @@ def generar_web(elementos: list[dict], destino: Path | None = None,
 
     entorno = Environment(loader=FileSystemLoader(CARPETA_PLANTILLAS), autoescape=True)
     entorno.filters["fecha_larga"] = fecha_larga
+    entorno.filters["vistas_texto"] = vistas_texto
     plantilla = entorno.get_template("index.html.j2")
     html = plantilla.render(semanas=agrupar(preparados), idiomas=IDIOMAS, filtros=filtros,
-                            nombres=nombres, total=len(preparados))
+                            nombres=nombres, total=len(preparados),
+                            top=top_videos(preparados))
     destino.mkdir(parents=True, exist_ok=True)
     (destino / ".nojekyll").write_text("", encoding="utf-8")
     salida = destino / "index.html"
@@ -343,6 +377,7 @@ def main(hoy: date | None = None) -> int:
                   file=sys.stderr)
             fallos += 1
             continue
+        actualizar_vistas(elementos, leidos)
         nuevos = seleccionar_nuevos(leidos, fuente, vistos, hoy)
         for e in nuevos:
             e["semana"] = hoy.isoformat()

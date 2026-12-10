@@ -217,3 +217,50 @@ def test_la_web_oculta_shorts_guardados(tmp_path):
                   "semana": "2026-12-11"}]
     html = rastreo.generar_web(elementos, tmp_path, CATEGORIAS).read_text(encoding="utf-8")
     assert "Short viejo" not in html
+
+
+ATOM_CON_VISTAS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <entry>
+    <title>Video con vistas</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=vistas1"/>
+    <published>2026-12-09T10:00:00+00:00</published>
+    <media:group><media:community><media:statistics views="12345"/></media:community></media:group>
+  </entry>
+</feed>"""
+
+
+def test_leer_rss_guarda_vistas_y_las_actualiza():
+    leidos = rastreo.leer_rss(ATOM_CON_VISTAS, FUENTE_YT)
+    assert leidos[0]["vistas"] == 12345
+    assert rastreo.leer_rss(ATOM_YOUTUBE, FUENTE_YT)[0]["vistas"] is None
+    guardados = [{"enlace": "https://www.youtube.com/watch?v=vistas1", "vistas": 10}]
+    rastreo.actualizar_vistas(guardados, leidos)
+    assert guardados[0]["vistas"] == 12345
+
+
+def _video(n, vistas, semana="2026-12-11", tipo="video"):
+    return {"fuente": "Canal", "tipo": tipo, "idioma": "es", "titulo": f"Video {n}",
+            "enlace": f"https://www.youtube.com/watch?v=video{n}", "descripcion": "", "fecha": None,
+            "semana": semana, "vistas": vistas}
+
+
+def test_top_videos_solo_ultima_semana_ordenado_y_maximo_10():
+    elementos = [_video(i, i * 100) for i in range(1, 13)]
+    elementos += [_video(99, 10**9, semana="2026-12-04"), _video(98, None),
+                  dict(_video(97, 10**9), tipo="blog")]
+    top = rastreo.top_videos(elementos)
+    assert [e["vistas"] for e in top] == [1200, 1100, 1000, 900, 800, 700, 600, 500, 400, 300]
+    assert rastreo.top_videos([]) == []
+
+
+def test_vistas_texto():
+    assert rastreo.vistas_texto(12345) == "12.345 vistas"
+    assert rastreo.vistas_texto(1) == "1 vista"
+
+
+def test_web_muestra_top_solo_si_hay_vistas(tmp_path):
+    html = rastreo.generar_web([_video(1, 5000)], tmp_path, CATEGORIAS).read_text(encoding="utf-8")
+    assert "Top 1 vídeos más vistos" in html and "5.000 vistas" in html
+    html = rastreo.generar_web([_video(1, None)], tmp_path, CATEGORIAS).read_text(encoding="utf-8")
+    assert "más vistos" not in html
