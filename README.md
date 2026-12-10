@@ -13,6 +13,10 @@ Web que reúne cada semana vídeos, noticias y artículos sobre herramientas de 
 
 Edita `fuentes.json`. Cada fuente tiene un nombre, un tipo (`video`, `noticia` o `blog`), un idioma (`es` o `en`), la dirección de su RSS y si hay que filtrarla por palabras clave (`filtrar`).
 
+## Cambiar las categorías
+
+Edita `categorias.json`. Cada categoría tiene un nombre, las fuentes que entran siempre en ella y las palabras que se buscan en el título. Un asterisco al final (`hacker*`) acepta cualquier terminación. Lo que no encaja en ninguna sale en "Otros".
+
 ## Probarlo en tu ordenador
 
 ```bash

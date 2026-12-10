@@ -12,7 +12,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import feedparser
 from bs4 import BeautifulSoup
@@ -20,6 +20,7 @@ from jinja2 import Environment, FileSystemLoader
 
 RAIZ = Path(__file__).resolve().parent
 ARCHIVO_FUENTES = RAIZ / "fuentes.json"
+ARCHIVO_CATEGORIAS = RAIZ / "categorias.json"
 ARCHIVO_ELEMENTOS = RAIZ / "datos" / "elementos.json"
 ARCHIVO_VISTOS = RAIZ / "datos" / "vistos.json"
 CARPETA_WEB = RAIZ / "docs"
@@ -33,7 +34,7 @@ MAX_DESCRIPCION = 280
 MAX_VISTOS_POR_FUENTE = 500
 PRIMERA_VEZ_SIN_FECHA = 3  # fuentes sin fecha: cuántas se muestran la primera vez
 
-TIPOS = {"video": "Vídeos", "noticia": "Noticias", "blog": "Blogs oficiales"}
+TIPOS = {"video": "Vídeo", "noticia": "Noticia", "blog": "Blog oficial"}
 IDIOMAS = {"es": "Español", "en": "Inglés"}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -87,6 +88,75 @@ def descargar(url: str) -> bytes:
     return contenido
 
 
+def _imagen_entrada(entrada) -> str | None:
+    """Miniatura que trae el RSS, si la hay y es https."""
+    for clave in ("media_thumbnail", "media_content"):
+        for medio in entrada.get(clave) or []:
+            url = medio.get("url")
+            tipo = medio.get("type", "image")
+            if url and urlparse(url).scheme == "https" and tipo.startswith("image"):
+                return url
+    return None
+
+
+def id_youtube(enlace: str) -> str | None:
+    partes = urlparse(enlace)
+    if partes.netloc.endswith("youtube.com"):
+        if partes.path == "/watch":
+            valor = parse_qs(partes.query).get("v", [None])[0]
+        elif partes.path.startswith("/shorts/"):
+            valor = partes.path.split("/")[2]
+        else:
+            valor = None
+    elif partes.netloc == "youtu.be":
+        valor = partes.path.lstrip("/")
+    else:
+        valor = None
+    if valor and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", valor):
+        return valor
+    return None
+
+
+def miniatura(elemento: dict) -> str | None:
+    vid = id_youtube(elemento.get("enlace", ""))
+    if vid:
+        return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    imagen = elemento.get("imagen")
+    if imagen and urlparse(imagen).scheme == "https":
+        return imagen
+    return None
+
+
+# ---------- categorías ----------
+
+def compilar_categorias(categorias: list[dict]) -> list[dict]:
+    """Convierte las palabras de cada categoría en una búsqueda.
+
+    Las palabras se buscan enteras y sin distinguir mayúsculas.
+    Un asterisco al final (\"hacker*\") acepta cualquier terminación.
+    """
+    compiladas = []
+    for c in categorias:
+        if not re.fullmatch(r"[a-z0-9-]{1,30}", str(c.get("id", ""))) or c.get("id") == "otros":
+            print(f"AVISO: categoría con id no válido: {c.get('id')!r}", file=sys.stderr)
+            continue
+        trozos = [re.escape(p).replace(r"\*", r"\w*") for p in c.get("palabras", [])]
+        patron = re.compile(r"(?<!\w)(" + "|".join(trozos) + r")(?!\w)", re.IGNORECASE) if trozos else None
+        compiladas.append({"id": c["id"], "nombre": c["nombre"],
+                           "fuentes": set(c.get("fuentes", [])), "patron": patron})
+    return compiladas
+
+
+def clasificar(elemento: dict, categorias: list[dict]) -> list[str]:
+    """Devuelve los ids de las categorías del elemento (mirando el título)."""
+    ids = []
+    for c in categorias:
+        if elemento.get("fuente") in c["fuentes"] or (
+                c["patron"] and c["patron"].search(elemento.get("titulo", ""))):
+            ids.append(c["id"])
+    return ids or ["otros"]
+
+
 # ---------- lectura de fuentes ----------
 
 def _fecha_entrada(entrada) -> str | None:
@@ -112,6 +182,7 @@ def leer_rss(contenido: bytes, fuente: dict) -> list[dict]:
             "enlace": enlace,
             "descripcion": limpiar_texto(entrada.get("summary")),
             "fecha": _fecha_entrada(entrada),
+            "imagen": _imagen_entrada(entrada),
         })
     return elementos
 
@@ -199,13 +270,32 @@ def agrupar(elementos: list[dict]) -> list[dict]:
     return resultado
 
 
-def generar_web(elementos: list[dict], destino: Path | None = None) -> Path:
+def generar_web(elementos: list[dict], destino: Path | None = None,
+                categorias: list[dict] | None = None) -> Path:
     destino = destino or CARPETA_WEB
+    if categorias is None:
+        categorias = _leer_json(ARCHIVO_CATEGORIAS, [])
+    compiladas = compilar_categorias(categorias)
+
+    preparados = []
+    for e in elementos:
+        if not enlace_seguro(e.get("enlace")):
+            continue
+        preparados.append(dict(e, categorias=clasificar(e, compiladas), miniatura=miniatura(e)))
+
+    filtros = [{"id": c["id"], "nombre": c["nombre"],
+                "total": sum(c["id"] in e["categorias"] for e in preparados)}
+               for c in compiladas]
+    otros = sum("otros" in e["categorias"] for e in preparados)
+    if otros:
+        filtros.append({"id": "otros", "nombre": "Otros", "total": otros})
+    nombres = {f["id"]: f["nombre"] for f in filtros}
+
     entorno = Environment(loader=FileSystemLoader(CARPETA_PLANTILLAS), autoescape=True)
     entorno.filters["fecha_larga"] = fecha_larga
     plantilla = entorno.get_template("index.html.j2")
-    seguros = [e for e in elementos if enlace_seguro(e.get("enlace"))]
-    html = plantilla.render(semanas=agrupar(seguros), idiomas=IDIOMAS)
+    html = plantilla.render(semanas=agrupar(preparados), idiomas=IDIOMAS, filtros=filtros,
+                            nombres=nombres, total=len(preparados))
     destino.mkdir(parents=True, exist_ok=True)
     (destino / ".nojekyll").write_text("", encoding="utf-8")
     salida = destino / "index.html"

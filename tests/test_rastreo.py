@@ -151,3 +151,52 @@ def test_main_sigue_si_una_fuente_falla(tmp_path, monkeypatch):
     assert rastreo.main(HOY) == 0
     datos = __import__("json").loads((tmp_path / "datos" / "elementos.json").read_text(encoding="utf-8"))
     assert len(datos) == 1 and datos[0]["semana"] == "2026-12-11"
+
+
+CATEGORIAS = [
+    {"id": "anthropic", "nombre": "Todo Anthropic", "fuentes": ["Anthropic"], "palabras": ["Claude"]},
+    {"id": "ciberseguridad", "nombre": "Ciberseguridad e IA", "fuentes": [], "palabras": ["hacker*", "seguridad"]},
+    {"id": "tutoriales", "nombre": "Tutoriales y guías", "fuentes": [], "palabras": ["how to", "guía*"]},
+]
+
+
+def test_clasificar_por_fuente_palabras_y_terminaciones():
+    cats = rastreo.compilar_categorias(CATEGORIAS)
+    assert rastreo.clasificar({"fuente": "Anthropic", "titulo": "Our new policy"}, cats) == ["anthropic"]
+    assert rastreo.clasificar({"fuente": "X", "titulo": "Claude, los hackers y la seguridad"}, cats) == [
+        "anthropic", "ciberseguridad"]
+    assert rastreo.clasificar({"fuente": "X", "titulo": "How to use it: la Guía completa"}, cats) == ["tutoriales"]
+    assert rastreo.clasificar({"fuente": "X", "titulo": "Nada que ver"}, cats) == ["otros"]
+    # palabra dentro de otra no cuenta
+    assert rastreo.clasificar({"fuente": "X", "titulo": "Claudette y la inseguridad"}, cats) == ["otros"]
+
+
+def test_categoria_con_id_raro_se_ignora():
+    cats = rastreo.compilar_categorias([{"id": "x\"><script>", "nombre": "Mala", "palabras": ["a"]}])
+    assert cats == []
+
+
+def test_miniaturas():
+    assert rastreo.miniatura({"enlace": "https://www.youtube.com/watch?v=abc123XYZ_-"}) == \
+        "https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg"
+    assert rastreo.miniatura({"enlace": "https://www.youtube.com/shorts/abc123XYZ"}) == \
+        "https://i.ytimg.com/vi/abc123XYZ/hqdefault.jpg"
+    assert rastreo.miniatura({"enlace": "https://a.es/1", "imagen": "https://a.es/foto.jpg"}) == "https://a.es/foto.jpg"
+    assert rastreo.miniatura({"enlace": "https://a.es/1", "imagen": "http://a.es/foto.jpg"}) is None
+    assert rastreo.miniatura({"enlace": "https://a.es/1"}) is None
+
+
+def test_web_con_filtros_y_tarjetas(tmp_path):
+    elementos = [
+        {"fuente": "Canal", "tipo": "video", "idioma": "es", "titulo": "Claude para hackers",
+         "enlace": "https://www.youtube.com/watch?v=abc123", "descripcion": "", "fecha": None,
+         "semana": "2026-12-11"},
+        {"fuente": "Blog", "tipo": "blog", "idioma": "en", "titulo": "Otra cosa",
+         "enlace": "https://a.es/1", "descripcion": "", "fecha": None, "semana": "2026-12-11"},
+    ]
+    html = rastreo.generar_web(elementos, tmp_path, CATEGORIAS).read_text(encoding="utf-8")
+    assert 'id="f-anthropic"' in html and 'id="f-ciberseguridad"' in html
+    assert 'id="f-tutoriales"' not in html  # categorías vacías no salen como botón
+    assert 'id="f-otros"' in html
+    assert 'class="tarjeta c-anthropic c-ciberseguridad"' in html
+    assert "https://i.ytimg.com/vi/abc123/hqdefault.jpg" in html
