@@ -5,9 +5,9 @@ Web que reúne cada semana vídeos, noticias y artículos sobre herramientas de 
 ## Cómo funciona
 
 1. `rastreo.py` lee las fuentes de `fuentes.json` (RSS de YouTube, Xataka, OpenAI y Google AI, y la página de noticias de Anthropic).
-2. Se queda con lo publicado en los últimos días que no haya salido antes. En Xataka y MoureDev solo entra lo que menciona la IA.
+2. Se queda con lo publicado en los últimos días que no haya salido antes, sin los Shorts de YouTube. En Xataka y MoureDev solo entra lo que menciona la IA.
 3. Guarda los resultados en `datos/` y genera la web en `docs/`, que publica GitHub Pages.
-4. El robot de `.github/workflows/semanal.yml` hace todo esto automáticamente.
+4. El robot de `.github/workflows/semanal.yml` hace todo esto automáticamente cada viernes a las 06:00 UTC.
 
 ## Añadir o quitar una fuente
 

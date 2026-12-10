@@ -200,3 +200,20 @@ def test_web_con_filtros_y_tarjetas(tmp_path):
     assert 'id="f-otros"' in html
     assert 'class="tarjeta c-anthropic c-ciberseguridad"' in html
     assert "https://i.ytimg.com/vi/abc123/hqdefault.jpg" in html
+
+
+def test_los_shorts_no_entran():
+    short = {"titulo": "Algo de IA", "descripcion": "", "enlace": "https://www.youtube.com/shorts/abc123",
+             "fecha": "2026-12-10T00:00:00+00:00"}
+    marcado = dict(short, enlace="https://www.youtube.com/watch?v=abc124", titulo="IA rápida #Shorts")
+    normal = dict(short, enlace="https://www.youtube.com/watch?v=abc125")
+    nuevos = rastreo.seleccionar_nuevos([short, marcado, normal], FUENTE_YT, {}, HOY)
+    assert [e["enlace"] for e in nuevos] == ["https://www.youtube.com/watch?v=abc125"]
+
+
+def test_la_web_oculta_shorts_guardados(tmp_path):
+    elementos = [{"fuente": "Canal", "tipo": "video", "idioma": "es", "titulo": "Short viejo",
+                  "enlace": "https://www.youtube.com/shorts/abc123", "descripcion": "", "fecha": None,
+                  "semana": "2026-12-11"}]
+    html = rastreo.generar_web(elementos, tmp_path, CATEGORIAS).read_text(encoding="utf-8")
+    assert "Short viejo" not in html

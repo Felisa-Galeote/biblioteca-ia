@@ -1,8 +1,10 @@
 name: Actualización semanal
 
 on:
-  # De momento solo se arranca a mano (pestaña Actions > Run workflow).
-  # Cuando la web esté revisada, se añadirá aquí el horario de los viernes.
+  # Cada viernes a las 06:00 UTC: las 7:00 en España en invierno y las 8:00 en verano.
+  schedule:
+    - cron: "0 6 * * 5"
+  # También se puede arrancar a mano (pestaña Actions > Run workflow).
   workflow_dispatch:
 
 permissions:

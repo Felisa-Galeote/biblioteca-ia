@@ -117,6 +117,12 @@ def id_youtube(enlace: str) -> str | None:
     return None
 
 
+def es_short(elemento: dict) -> bool:
+    """Los Shorts de YouTube (vídeos cortos) no se muestran."""
+    ruta = urlparse(elemento.get("enlace", "")).path
+    return ruta.startswith("/shorts/") or "#shorts" in elemento.get("titulo", "").lower()
+
+
 def miniatura(elemento: dict) -> str | None:
     vid = id_youtube(elemento.get("enlace", ""))
     if vid:
@@ -232,7 +238,7 @@ def seleccionar_nuevos(elementos: list[dict], fuente: dict, vistos: dict,
 
     nuevos = []
     for e in elementos:
-        if e["enlace"] in conocidos:
+        if e["enlace"] in conocidos or es_short(e):
             continue
         if fuente.get("filtrar") and not es_de_ia(e["titulo"], e["descripcion"]):
             continue
@@ -279,7 +285,7 @@ def generar_web(elementos: list[dict], destino: Path | None = None,
 
     preparados = []
     for e in elementos:
-        if not enlace_seguro(e.get("enlace")):
+        if not enlace_seguro(e.get("enlace")) or es_short(e):
             continue
         preparados.append(dict(e, categorias=clasificar(e, compiladas), miniatura=miniatura(e)))
 

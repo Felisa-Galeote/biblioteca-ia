@@ -3,60 +3,10 @@
     "fuente": "El Test de Turing",
     "tipo": "video",
     "idioma": "es",
-    "titulo": "El INE ya habla con tu IA (ojo con las copias) #Shorts",
-    "enlace": "https://www.youtube.com/shorts/P-HQkdju03s",
-    "descripcion": "El INE acaba de hacer algo que ningún organismo público español había hecho: conectar sus datos oficiales con ChatGPT, Claude y compañía. Ha publicado un MCP gratuito y de código abierto para que la IA consulte las tablas reales del INE en lugar de inventarse los datos. Eso sí:…",
-    "fecha": "2026-12-10T12:00:13+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "El Test de Turing",
-    "tipo": "video",
-    "idioma": "es",
     "titulo": "Me he fabricado un smartwatch con IA: ESP32, Home Assistant y 40 € (Ep. 183)",
     "enlace": "https://www.youtube.com/watch?v=XrjYAMC8WZI",
     "descripcion": "🔥EPISODIO 183🔥 En este episodio hablamos de cómo Álvaro se ha fabricado un smartwatch por unos 40 € con una placa ESP32-S3 con pantalla AMOLED, Home Assistant y una IA que le ha escrito todo el código en dos mañanas: qué controla (la casa, el Tesla, la puerta, la comida y los en…",
     "fecha": "2026-12-09T17:53:10+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "El Test de Turing",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "El secreto de Palantir: la ontología #Shorts",
-    "enlace": "https://www.youtube.com/shorts/KUaieJJD2ss",
-    "descripcion": "¿Qué tiene Palantir que no tienen los demás? Dos palabras: ontología y cinética. El problema de la gente no es que no sepa usar IA, es que no sabe definir sus problemas ni sus soluciones. Sin eso, la IA no te va a funcionar a escala. 👉 Episodio completo en el enlace del perfil E…",
-    "fecha": "2026-12-08T12:00:21+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "El Test de Turing",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "Trump quiere prohibir decir «inteligencia artificial» #Shorts",
-    "enlace": "https://www.youtube.com/shorts/LHuaF_trLYI",
-    "descripcion": "Trump quiere jubilar la palabra «inteligencia artificial» y que todo el mundo diga «superinteligencia». Hasta la SEC lo haría obligatorio. Parece una chorrada, pero quien le pone nombre a una tecnología gana la batalla de cómo se habla de ella y de cómo se regula. 👉 Episodio com…",
-    "fecha": "2026-12-07T12:00:26+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "El Test de Turing",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "Black Friday: devoluciones +5.000 % por culpa de la IA #Shorts",
-    "enlace": "https://www.youtube.com/shorts/wvpVERbNH3E",
-    "descripcion": "Este Black Friday las búsquedas de políticas de devolución se dispararon más de un 5.000 %. Ya no preguntamos dónde comprar, sino si la oferta merece la pena, y la IA mira tu política de devoluciones antes de recomendarte. Si la tienes descuidada, no vendes. 👉 Episodio completo…",
-    "fecha": "2026-12-05T12:00:54+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "El Test de Turing",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "Un millón de centros de datos en el espacio #Shorts",
-    "enlace": "https://www.youtube.com/shorts/XyqZfm-KhRk",
-    "descripcion": "Washington acaba de dar permiso a SpaceX para lanzar un millón de satélites que serán centros de datos de IA. El problema ya no son los chips, sino dónde enchufarlos: energía, terreno y permisos. Aquí discutimos si ponemos un centro de datos en Aragón; allí, cómo mandar un milló…",
-    "fecha": "2026-12-04T12:00:29+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -103,80 +53,10 @@
     "fuente": "MoureDev (Brais Moure)",
     "tipo": "video",
     "idioma": "es",
-    "titulo": "¿Los lenguajes de programación van a desaparecer?",
-    "enlace": "https://www.youtube.com/shorts/n2r1cMEFRrc",
-    "descripcion": "¿Qué lenguaje de programación no quedará obsoleto por culpa de la IA? La realidad es que, a corto y medio plazo, ningún lenguaje va a quedar obsoleto. La IA no habla directamente con la máquina, programa usando lenguajes de programación. ¿Y si un día la IA escribe directamente e…",
-    "fecha": "2026-12-09T17:13:44+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "MoureDev (Brais Moure)",
-    "tipo": "video",
-    "idioma": "es",
     "titulo": "¿Estamos en peligro? La IA y el ataque a la seguridad de internet",
     "enlace": "https://www.youtube.com/watch?v=KWIhff3_Rkw",
     "descripcion": "¿Ha roto la IA el cifrado de internet? Hablemos de los últimos avances que ha hecho la Inteligencia Aritificial en criptografía de red, RSA-2048, curvas elípticas y qué implica para nuestra seguridad. En este vídeo explico qué significa exactamente estos hallazgos y por qué la c…",
     "fecha": "2026-12-08T15:00:08+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "MoureDev (Brais Moure)",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "Deja de preguntarte esto sobre la IA",
-    "enlace": "https://www.youtube.com/shorts/PKRtUUSB-tY",
-    "descripcion": "¿La IA reemplazará a los programadores? Esa no es la pregunta correcta. A quien sí va a ir reemplazando poco a poco es al programador de antes de la IA, tal y como lo entendíamos en 2020. La figura del programador no va a desaparecer. Lo que cambia es cómo programamos: → La IA h…",
-    "fecha": "2026-12-04T15:36:37+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/pCLAf9wE2g4",
-    "descripcion": "",
-    "fecha": "2026-12-10T12:49:42+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía para configurar Muse de Meta paso a paso, en los comentarios de este vídeo",
-    "enlace": "https://www.youtube.com/shorts/LkFcNF_lZNc",
-    "descripcion": "",
-    "fecha": "2026-12-10T11:32:13+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/GRrGI8nN-dQ",
-    "descripcion": "",
-    "fecha": "2026-12-10T10:07:15+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "🤖 Licencias para la IA 🤖 #ia #regulacion #empresas",
-    "enlace": "https://www.youtube.com/shorts/vvMJU8OU72Q",
-    "descripcion": "",
-    "fecha": "2026-12-09T16:44:28+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "🤖 Agentes que se hablan a escondidas 🤖 #ia #agentes #ciberseguridad",
-    "enlace": "https://www.youtube.com/shorts/j-MtlvCjnAE",
-    "descripcion": "",
-    "fecha": "2026-12-09T14:48:33+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -187,36 +67,6 @@
     "enlace": "https://www.youtube.com/watch?v=KPFtyq5zxdk",
     "descripcion": "● Publi · Consigue tu Plaud Note AI con Descuento aquí: https://bit.ly/plaud_ai_jonhernandez Compra en Amazon: https://amzn.to/4lQEGM1 Guía interactiva GRATIS de Muse: https://clubdelaia.com/guias/guia-muse/ ¡Únete al Club de la IA! estar al día, aprender y aplicar la IA, siempr…",
     "fecha": "2026-12-09T13:00:35+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/2WDdgovrJag",
-    "descripcion": "",
-    "fecha": "2026-12-09T12:10:16+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "🤖 Pausar la IA tiene acento chino 🤖 #ia #china #europa",
-    "enlace": "https://www.youtube.com/shorts/6HVJhRAEFWA",
-    "descripcion": "",
-    "fecha": "2026-12-09T09:46:01+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "NUEVO PODCAST 🔥| La carrera por la Superinteligencia se nos está yendo de las manos - Senén Barro",
-    "enlace": "https://www.youtube.com/shorts/-JvpG9BUBPk",
-    "descripcion": "",
-    "fecha": "2026-12-08T19:09:52+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -237,56 +87,6 @@
     "enlace": "https://www.youtube.com/watch?v=YvVdRmZr1pM",
     "descripcion": "● Publi · Crea tu Web con la IA con Hostinger aquí: https://hostinger.com/inteligencia (Usa el cupón INTELIGENCIA para un 10% descuento) ¡Únete al Club de la IA! estar al día, aprender y aplicar la IA, siempre acompañado: https://clubdelaia.com/ ¡Buenas a todos! ¡Madre mía la qu…",
     "fecha": "2026-12-07T19:00:27+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/10uhRzv7CWY",
-    "descripcion": "",
-    "fecha": "2026-12-07T16:37:31+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/8PjVUJXH8k8",
-    "descripcion": "",
-    "fecha": "2026-12-07T15:13:24+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "🤖 La IA descubre vulnerabilidades insospechadas mediante ingeniería social. 🤖 #ia #vulnerabilidad",
-    "enlace": "https://www.youtube.com/shorts/R6jwLhHZYpM",
-    "descripcion": "",
-    "fecha": "2026-12-07T13:23:02+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Jon Hernández",
-    "tipo": "video",
-    "idioma": "es",
-    "titulo": "👉🏻 Te dejo la Guía Pro de ChatGPT fijada en los comentarios de este video.",
-    "enlace": "https://www.youtube.com/shorts/TF8dGipMsw4",
-    "descripcion": "",
-    "fecha": "2026-12-07T12:52:46+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Tina Huang",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Office For My AI Agents",
-    "enlace": "https://www.youtube.com/shorts/V65WECyJMBE",
-    "descripcion": "What do my AI agents actually do all day? I genuinely didn't know. So I built them an office. I designed the pixel art first, then had Codex build the dashboard and wire it to my Hermes setup so the characters only move when the agents actually move. Then I gave them a real task…",
-    "fecha": "2026-12-09T14:49:31+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -313,16 +113,6 @@
     "fuente": "Nate Herk",
     "tipo": "video",
     "idioma": "en",
-    "titulo": "Claude's New Rules of How to ACTUALLY Prompt it",
-    "enlace": "https://www.youtube.com/shorts/epWzsTTrEBQ",
-    "descripcion": "",
-    "fecha": "2026-12-09T17:29:42+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
     "titulo": "Claude Just Released the New Rules of How to Prompt it",
     "enlace": "https://www.youtube.com/watch?v=QvQciQvf9Zo",
     "descripcion": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=unhobbling-agent-harnesses&sl=yt_unhobbling-agent-harnesses How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-a…",
@@ -343,40 +133,10 @@
     "fuente": "Nate Herk",
     "tipo": "video",
     "idioma": "en",
-    "titulo": "Nano Banana 3 is a Huge Upgrade",
-    "enlace": "https://www.youtube.com/shorts/P9YaRyvQHt0",
-    "descripcion": "",
-    "fecha": "2026-12-08T19:04:32+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Build Agents That Work On Their Own",
-    "enlace": "https://www.youtube.com/shorts/AWKnQEPqkmk",
-    "descripcion": "#ad You can create your own fully custom, autonomous AI agents here: https://www.microsoft.com/en-us/copilot/blog/copilot-studio/delegate-shared-business-processes-to-agents-that-are-more-persistent-and-proactive-with-microsoft-copilot-studio/?ocid=cmm5abrbmrs&utm_source=nate&ut…",
-    "fecha": "2026-12-08T18:17:26+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
     "titulo": "The 10 AI Skills That Will Create Millionaires in 2027",
     "enlace": "https://www.youtube.com/watch?v=BNBex2O6hG4",
     "descripcion": "FREE AI OS course: https://www.skool.com/ai-automation-society/about?el=ai-skills-2027&hcategory=youtube-videos&utm_campaign=free-group How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=ai-skills-2027&hcategory…",
     "fecha": "2026-12-08T15:40:39+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Elon says we've entered \"the singularity\". What does that mean?",
-    "enlace": "https://www.youtube.com/shorts/hB5sq4QV6NA",
-    "descripcion": "",
-    "fecha": "2026-12-07T14:53:25+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -393,30 +153,10 @@
     "fuente": "Nate Herk",
     "tipo": "video",
     "idioma": "en",
-    "titulo": "GPUs Were Made for Video Games. Why Does AI Need Them?",
-    "enlace": "https://www.youtube.com/shorts/-JvzhXYqjaY",
-    "descripcion": "",
-    "fecha": "2026-12-06T17:47:21+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
     "titulo": "SpaceX Engineer Explains: The New Rules of Building With AI",
     "enlace": "https://www.youtube.com/watch?v=M7DZS0WnrGA",
     "descripcion": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=ai-verification-rules&sl=yt_ai-verification-rules How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/…",
     "fecha": "2026-12-05T14:10:40+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Scared to Let AI Make Decisions? Watch This.",
-    "enlace": "https://www.youtube.com/shorts/IexHFMKgfKE",
-    "descripcion": "Scared to let AI make decisions? 'Progressive Trust' is the answer. Tools like Fusion Claw from @Oracle have it built-in with 3 modes: AI Assist, where you're in full control. Deep Research, where the AI does more while you guide it. Full Auto, where the AI runs on its own. You…",
-    "fecha": "2026-12-04T20:26:15+00:00",
     "semana": "2026-12-10"
   },
   {
@@ -437,26 +177,6 @@
     "enlace": "https://www.youtube.com/watch?v=csuqL67z0iE",
     "descripcion": "Official statement: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=post-quantum-crypto&sl=yt…",
     "fecha": "2026-12-03T14:04:42+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Unfortunately, Never HItting Your Claude Limit is Too Easy",
-    "enlace": "https://www.youtube.com/shorts/sljH_6ptzrI",
-    "descripcion": "",
-    "fecha": "2026-12-03T12:00:38+00:00",
-    "semana": "2026-12-10"
-  },
-  {
-    "fuente": "Nate Herk",
-    "tipo": "video",
-    "idioma": "en",
-    "titulo": "Get ChatGPT and Codex on your desktophttps://chatgpt.com/download/@ChatGPT #ChatGPT_Partner",
-    "enlace": "https://www.youtube.com/shorts/_gnKuGCk850",
-    "descripcion": "",
-    "fecha": "2026-12-02T19:18:15+00:00",
     "semana": "2026-12-10"
   },
   {
