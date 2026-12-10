@@ -1,0 +1,22 @@
+[
+  {"nombre": "El Test de Turing", "tipo": "video", "idioma": "es", "formato": "rss", "filtrar": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCplS0ASj4WfnXJMo0vAPFkw"},
+  {"nombre": "Javier Garzás", "tipo": "video", "idioma": "es", "formato": "rss", "filtrar": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSdjrn9u1AiXQdopOQvl6kg"},
+  {"nombre": "MoureDev (Brais Moure)", "tipo": "video", "idioma": "es", "formato": "rss", "filtrar": true,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxPD7bsocoAMq8Dj18kmGyQ"},
+  {"nombre": "Jon Hernández", "tipo": "video", "idioma": "es", "formato": "rss", "filtrar": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCl5-lvQyfILb-l2abPk4Ntg"},
+  {"nombre": "Tina Huang", "tipo": "video", "idioma": "en", "formato": "rss", "filtrar": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2UXDak6o7rBm23k3Vv5dww"},
+  {"nombre": "Nate Herk", "tipo": "video", "idioma": "en", "formato": "rss", "filtrar": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA"},
+  {"nombre": "Xataka", "tipo": "noticia", "idioma": "es", "formato": "rss", "filtrar": true,
+   "url": "https://www.xataka.com/feedburner.xml"},
+  {"nombre": "OpenAI", "tipo": "blog", "idioma": "en", "formato": "rss", "filtrar": false,
+   "url": "https://openai.com/news/rss.xml"},
+  {"nombre": "Google AI", "tipo": "blog", "idioma": "en", "formato": "rss", "filtrar": false,
+   "url": "https://blog.google/innovation-and-ai/technology/ai/rss/"},
+  {"nombre": "Anthropic", "tipo": "blog", "idioma": "en", "formato": "anthropic", "filtrar": false,
+   "url": "https://www.anthropic.com/news"}
+]
