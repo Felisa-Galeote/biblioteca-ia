@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src https:; script-src 'self'; connect-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Semana del 11 de diciembre de 2026 · Biblioteca IA</title>
+  <link rel="stylesheet" href="../estilos.css">
+  
+  <style>
+    body:has(#f-todas:checked) label[for="f-todas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-todas:checked) label[for="f-todas"] span { color: #fff; }
+    
+    body:has(#f-anthropic:checked) label[for="f-anthropic"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-anthropic:checked) label[for="f-anthropic"] span { color: #fff; }
+    body:has(#f-anthropic:checked) .tarjeta:not(.c-anthropic) { display: none; }
+    body:has(#f-anthropic:checked) .semana:not(:has(.c-anthropic)) { display: none; }
+    
+    body:has(#f-openai:checked) label[for="f-openai"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-openai:checked) label[for="f-openai"] span { color: #fff; }
+    body:has(#f-openai:checked) .tarjeta:not(.c-openai) { display: none; }
+    body:has(#f-openai:checked) .semana:not(:has(.c-openai)) { display: none; }
+    
+    body:has(#f-google:checked) label[for="f-google"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-google:checked) label[for="f-google"] span { color: #fff; }
+    body:has(#f-google:checked) .tarjeta:not(.c-google) { display: none; }
+    body:has(#f-google:checked) .semana:not(:has(.c-google)) { display: none; }
+    
+    body:has(#f-nuevas:checked) label[for="f-nuevas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-nuevas:checked) label[for="f-nuevas"] span { color: #fff; }
+    body:has(#f-nuevas:checked) .tarjeta:not(.c-nuevas) { display: none; }
+    body:has(#f-nuevas:checked) .semana:not(:has(.c-nuevas)) { display: none; }
+    
+    body:has(#f-ciberseguridad:checked) label[for="f-ciberseguridad"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-ciberseguridad:checked) label[for="f-ciberseguridad"] span { color: #fff; }
+    body:has(#f-ciberseguridad:checked) .tarjeta:not(.c-ciberseguridad) { display: none; }
+    body:has(#f-ciberseguridad:checked) .semana:not(:has(.c-ciberseguridad)) { display: none; }
+    
+    body:has(#f-programacion:checked) label[for="f-programacion"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-programacion:checked) label[for="f-programacion"] span { color: #fff; }
+    body:has(#f-programacion:checked) .tarjeta:not(.c-programacion) { display: none; }
+    body:has(#f-programacion:checked) .semana:not(:has(.c-programacion)) { display: none; }
+    
+    body:has(#f-agentes:checked) label[for="f-agentes"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-agentes:checked) label[for="f-agentes"] span { color: #fff; }
+    body:has(#f-agentes:checked) .tarjeta:not(.c-agentes) { display: none; }
+    body:has(#f-agentes:checked) .semana:not(:has(.c-agentes)) { display: none; }
+    
+    body:has(#f-multimedia:checked) label[for="f-multimedia"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-multimedia:checked) label[for="f-multimedia"] span { color: #fff; }
+    body:has(#f-multimedia:checked) .tarjeta:not(.c-multimedia) { display: none; }
+    body:has(#f-multimedia:checked) .semana:not(:has(.c-multimedia)) { display: none; }
+    
+    body:has(#f-tutoriales:checked) label[for="f-tutoriales"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-tutoriales:checked) label[for="f-tutoriales"] span { color: #fff; }
+    body:has(#f-tutoriales:checked) .tarjeta:not(.c-tutoriales) { display: none; }
+    body:has(#f-tutoriales:checked) .semana:not(:has(.c-tutoriales)) { display: none; }
+    
+    body:has(#f-etica:checked) label[for="f-etica"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-etica:checked) label[for="f-etica"] span { color: #fff; }
+    body:has(#f-etica:checked) .tarjeta:not(.c-etica) { display: none; }
+    body:has(#f-etica:checked) .semana:not(:has(.c-etica)) { display: none; }
+    
+    body:has(#f-otros:checked) label[for="f-otros"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-otros:checked) label[for="f-otros"] span { color: #fff; }
+    body:has(#f-otros:checked) .tarjeta:not(.c-otros) { display: none; }
+    body:has(#f-otros:checked) .semana:not(:has(.c-otros)) { display: none; }
+    
+  </style>
+  
+  <script src="../app.js" defer data-raiz="../"></script>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1>Biblioteca IA</h1>
+      <p>Novedades sobre herramientas de inteligencia artificial · se actualiza cada viernes</p>
+      <nav class="menu" aria-label="Secciones">
+        <a href="../index.html">Esta semana</a>
+        <a href="../archivo.html" aria-current="page">Archivo</a>
+        <a href="../favoritos.html">★ Favoritos <span id="num-favoritos"></span></a>
+        <input id="buscador" class="oculto" type="search" placeholder="Buscar en todas las novedades…" aria-label="Buscar en todas las novedades" maxlength="80" autocomplete="off">
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <section id="resultados" class="lista oculto" aria-live="polite">
+      <h2 id="resultados-titulo">Resultados</h2>
+      <ul id="resultados-lista"></ul>
+    </section>
+
+    <div id="contenido">
+    
+      
+      <input class="filtro" type="radio" name="filtro" id="f-todas" checked>
+      
+      <input class="filtro" type="radio" name="filtro" id="f-anthropic">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-openai">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-nuevas">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-ciberseguridad">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-otros">
+      
+      <nav class="categorias" aria-label="Categorías">
+        <label for="f-todas">Todas<span>9</span></label>
+        
+        <label for="f-anthropic">Todo Anthropic<span>3</span></label>
+        
+        <label for="f-openai">OpenAI<span>4</span></label>
+        
+        <label for="f-nuevas">Nuevas IA<span>2</span></label>
+        
+        <label for="f-ciberseguridad">Ciberseguridad e IA<span>2</span></label>
+        
+        <label for="f-otros">Otros<span>2</span></label>
+        
+      </nav>
+      
+
+      
+
+      
+      <section class="semana">
+        <h2>Semana del 11 de diciembre de 2026</h2>
+        <div class="rejilla">
+          <article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=tDE2FVehUw4" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/tDE2FVehUw4/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=tDE2FVehUw4" target="_blank" rel="noopener noreferrer">Master 97% of Claude Duet in Under 23 Minutes</a></h3>
+    <p class="meta">Nate Herk · Inglés · 11 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=claude-duet&amp;sl=yt_claude-duet How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=claude-duet…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=tDE2FVehUw4" data-titulo="Master 97% of Claude Duet in Under 23 Minutes" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-otros">
+  <a class="imagen sin-imagen" href="https://www.xataka.com/seleccion/mejores-tarjetas-graficas-gaming" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Xataka
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Noticia</span>
+      <span class="etiqueta">Otros</span>
+    </div>
+    <h3><a href="https://www.xataka.com/seleccion/mejores-tarjetas-graficas-gaming" target="_blank" rel="noopener noreferrer">Mejores tarjetas gráficas gaming 2026: Cuál comprar y 6 modelos recomendados</a></h3>
+    <p class="meta">Xataka · Español · 11 de diciembre de 2026</p>
+    <p class="desc">Montar un PC gaming se ha convertido en una auténtica odisea este último año. La crisis de memoria provocada por la inteligencia artificial ha encarecido el precio de casi todos los componentes clave de este tipo de configuraciones. Sin embargo, aun con todo eso, todavía hay gen…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.xataka.com/seleccion/mejores-tarjetas-graficas-gaming" data-titulo="Mejores tarjetas gráficas gaming 2026: Cuál comprar y 6 modelos recomendados" data-fuente="Xataka">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-otros">
+  <a class="imagen sin-imagen" href="https://www.xataka.com/empresas-y-economia/nvidia-no-quiere-vender-chips-para-ia-quiere-pasar-vender-palas-a-ser-casero-ia" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Xataka
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Noticia</span>
+      <span class="etiqueta">Otros</span>
+    </div>
+    <h3><a href="https://www.xataka.com/empresas-y-economia/nvidia-no-quiere-vender-chips-para-ia-quiere-pasar-vender-palas-a-ser-casero-ia" target="_blank" rel="noopener noreferrer">Nvidia tiene un problema con el contrabando de chips en China. Huang tiene una solución radical: no venderlos</a></h3>
+    <p class="meta">Xataka · Español · 11 de diciembre de 2026</p>
+    <p class="desc">Nvidia se ha convertido en la principal proveedora de chips para entrenar y ejecutar la IA en los centros de datos. El problema es que, una vez vendidos, la empresa pierde todo el control sobre su destino final y, tal y como se ha descubierto , algunos de esos chips han terminad…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.xataka.com/empresas-y-economia/nvidia-no-quiere-vender-chips-para-ia-quiere-pasar-vender-palas-a-ser-casero-ia" data-titulo="Nvidia tiene un problema con el contrabando de chips en China. Huang tiene una solución radical: no venderlos" data-fuente="Xataka">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic c-nuevas">
+  <a class="imagen sin-imagen" href="https://www.xataka.com/empresas-y-economia/dario-amodei-ceo-anthropic-lanza-dardo-indirecto-a-jensen-huang-a-mark-zuckerberg-no-creo-que-entiendan-naturaleza-estos-sistemas" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Xataka
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Noticia</span>
+      <span class="etiqueta">Todo Anthropic</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://www.xataka.com/empresas-y-economia/dario-amodei-ceo-anthropic-lanza-dardo-indirecto-a-jensen-huang-a-mark-zuckerberg-no-creo-que-entiendan-naturaleza-estos-sistemas" target="_blank" rel="noopener noreferrer">Dario Amodei, CEO de Anthropic, lanza un dardo indirecto a Jensen Huang y a Mark Zuckerberg: &#34;No creo que entiendan la naturaleza de estos sistemas&#34;</a></h3>
+    <p class="meta">Xataka · Español · 11 de diciembre de 2026</p>
+    <p class="desc">En una entrevista para el programa 60 Minutes de la CBS, Dario Amodei, CEO de Anthropic, quiso poner algunos puntos sobre las íes al referirse a ciertos pesos pesados de la industria. Durante la charla sostuvo que los ejecutivos que proceden de la fabricación de chips y del soft…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.xataka.com/empresas-y-economia/dario-amodei-ceo-anthropic-lanza-dardo-indirecto-a-jensen-huang-a-mark-zuckerberg-no-creo-que-entiendan-naturaleza-estos-sistemas" data-titulo="Dario Amodei, CEO de Anthropic, lanza un dardo indirecto a Jensen Huang y a Mark Zuckerberg: &#34;No creo que entiendan la naturaleza de estos sistemas&#34;" data-fuente="Xataka">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-nuevas">
+  <a class="imagen sin-imagen" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Introducing GPT‑6.3 Astra</a></h3>
+    <p class="meta">OpenAI · Inglés · 11 de diciembre de 2026</p>
+    <p class="desc">We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fintroducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/introducing-gpt-6-3-astra" data-titulo="Introducing GPT‑6.3 Astra" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-ciberseguridad">
+  <a class="imagen sin-imagen" href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Ciberseguridad e IA</span>
+    </div>
+    <h3><a href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noopener noreferrer">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</a></h3>
+    <p class="meta">OpenAI · Inglés · 11 de diciembre de 2026</p>
+    <p class="desc">Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Fbusiness%2Fcustomer-stories%2Fmozilla-firefox-security" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/business/customer-stories/mozilla-firefox-security" data-titulo="How Mozilla used GPT-6 Cyber to find 146 Firefox bugs" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen sin-imagen" href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Anthropic
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener noreferrer">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a></h3>
+    <p class="meta">Anthropic · Inglés</p>
+    
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Frisk-report-updates" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.anthropic.com/news/risk-report-updates" data-titulo="Updating the alignment and AI R&amp;D risk assessments from our August Risk Report" data-fuente="Anthropic">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-ciberseguridad">
+  <a class="imagen sin-imagen" href="https://openai.com/policies/au-privacy-information" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Ciberseguridad e IA</span>
+    </div>
+    <h3><a href="https://openai.com/policies/au-privacy-information" target="_blank" rel="noopener noreferrer">Additional privacy information for Australian users</a></h3>
+    <p class="meta">OpenAI · Inglés · 10 de diciembre de 2026</p>
+    <p class="desc">Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Fpolicies%2Fau-privacy-information" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/policies/au-privacy-information" data-titulo="Additional privacy information for Australian users" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener noreferrer">Reconstructing molecular structures with AI</a></h3>
+    <p class="meta">OpenAI · Inglés · 10 de diciembre de 2026</p>
+    <p class="desc">OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Freconstructing-molecular-structures-with-ai" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/reconstructing-molecular-structures-with-ai" data-titulo="Reconstructing molecular structures with AI" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article>
+        </div>
+      </section>
+      
+    
+    </div>
+  </div>
+</body>
+</html>
