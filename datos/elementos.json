@@ -8,7 +8,7 @@
     "descripcion": "🔥EPISODIO 183🔥 En este episodio hablamos de cómo Álvaro se ha fabricado un smartwatch por unos 40 € con una placa ESP32-S3 con pantalla AMOLED, Home Assistant y una IA que le ha escrito todo el código en dos mañanas: qué controla (la casa, el Tesla, la puerta, la comida y los en…",
     "fecha": "2026-12-09T17:53:10+00:00",
     "semana": "2026-12-10",
-    "vistas": 2707
+    "vistas": 6034
   },
   {
     "fuente": "El Test de Turing",
@@ -19,7 +19,7 @@
     "descripcion": "🔥EPISODIO 182🔥 En este episodio hablamos de los Dots de ChatGPT, el agente que trabaja 24 horas por ti y que ya llega a España con el plan Plus, y de Amazon Ergo, el primer modelo abierto de Amazon: 1,1 billones de parámetros que pasamos por nuestras pruebas y que sale barato po…",
     "fecha": "2026-12-03T14:11:10+00:00",
     "semana": "2026-12-10",
-    "vistas": 2892
+    "vistas": 3047
   },
   {
     "fuente": "Javier Garzás",
@@ -30,7 +30,7 @@
     "descripcion": "📕 IRREMPLAZABLE EN LA ERA DE LA IA (cómo volverte clave en tu sector): https://javiergarzas.com/libro 📊 GRATIS: el Radar de competencias del Product Manager con IA para 2027 (66 ofertas analizadas, ordenadas por lo que más se pide): https://javiergarzas.com/radar-ia-product-mana…",
     "fecha": "2026-12-09T17:00:36+00:00",
     "semana": "2026-12-10",
-    "vistas": 2403
+    "vistas": 4108
   },
   {
     "fuente": "Javier Garzás",
@@ -41,7 +41,7 @@
     "descripcion": "📕 Mi libro IRREMPLAZABLE EN LA ERA DE LA IA (cómo volverte clave en tu sector): https://javiergarzas.com/libro 📗 Ebook GRATIS «Los métodos que vienen después de Scrum en tiempos de la IA»: https://javiergarzas.com/metodologias-despues-de-scrum ¿Cómo gestiona Jensen Huang, el jef…",
     "fecha": "2026-12-02T17:00:12+00:00",
     "semana": "2026-12-10",
-    "vistas": 1753
+    "vistas": 1840
   },
   {
     "fuente": "MoureDev (Brais Moure)",
@@ -52,7 +52,7 @@
     "descripcion": "Construye tu equipo de Agentes de IA desde cero. Aprende a crear agentes personalizados, subagentes y un orquestador que reparte el trabajo en Claude Code, OpenCode o Codex. ━━━━━━━━━━━━━━━━━━━━━━━━ 🚀 MOUREDEV PRO - Mi campus de estudiantes ━━━━━━━━━━━━━━━━━━━━━━━━ 🤘 Aprende fun…",
     "fecha": "2026-12-09T13:23:24+00:00",
     "semana": "2026-12-10",
-    "vistas": 78946
+    "vistas": 159159
   },
   {
     "fuente": "MoureDev (Brais Moure)",
@@ -63,7 +63,7 @@
     "descripcion": "¿Ha roto la IA el cifrado de internet? Hablemos de los últimos avances que ha hecho la Inteligencia Aritificial en criptografía de red, RSA-2048, curvas elípticas y qué implica para nuestra seguridad. En este vídeo explico qué significa exactamente estos hallazgos y por qué la c…",
     "fecha": "2026-12-08T15:00:08+00:00",
     "semana": "2026-12-10",
-    "vistas": 33010
+    "vistas": 38387
   },
   {
     "fuente": "Jon Hernández",
@@ -107,7 +107,7 @@
     "descripcion": "Get 64% off VPS plans for Cyber Week Sale and an additional 10% off by using code TINAHUANG at checkout 👉 http://hostinger.com/tinahuang10 In this video I explain step by step how to run and build with local AI models. 📚 Free video resource companion 👉 https://resource.lonelyoct…",
     "fecha": "2026-12-07T11:47:04+00:00",
     "semana": "2026-12-10",
-    "vistas": 152142
+    "vistas": 257548
   },
   {
     "fuente": "Tina Huang",
@@ -118,7 +118,7 @@
     "descripcion": "Start building with Codex 👉 https://chatgpt.com/download/ In this video I show you how to build a local AI memory system using a raspberry pi. 📚 Free video companion resource (contains the runbook) 👉 https://resource.lonelyoctopus.com/signup/Raspberry-Pi-Local-AI-Memory/?utm_sou…",
     "fecha": "2026-12-05T11:15:12+00:00",
     "semana": "2026-12-10",
-    "vistas": 251290
+    "vistas": 278636
   },
   {
     "fuente": "Nate Herk",
@@ -608,7 +608,7 @@
     "descripcion": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=claude-duet&sl=yt_claude-duet How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=claude-duet…",
     "fecha": "2026-12-11T03:26:57+00:00",
     "imagen": "https://i1.ytimg.com/vi/tDE2FVehUw4/hqdefault.jpg",
-    "vistas": 112428,
+    "vistas": 275222,
     "semana": "2026-12-11"
   },
   {
@@ -704,5 +704,623 @@
     "descripcion": "",
     "fecha": null,
     "semana": "2026-12-11"
+  },
+  {
+    "fuente": "El Test de Turing",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "OpenAI Skydive y GPT-6.3 Astra: la IA que maneja tu ordenador con la voz (Ep. 184)",
+    "enlace": "https://www.youtube.com/watch?v=vKdyrS9pnvc",
+    "descripcion": "🔥EPISODIO 184🔥 En este episodio hablamos de Skydive, la función de ChatGPT que maneja el ordenador viendo tu pantalla y escuchando tu voz: la probamos en directo (abre Growwer y Mencoro, resuelve un captcha, toca la guitarra en el navegador y ve un cubo de Rubik por la cámara) y…",
+    "fecha": "2026-12-16T15:38:35+00:00",
+    "imagen": "https://i3.ytimg.com/vi/vKdyrS9pnvc/hqdefault.jpg",
+    "vistas": 2101,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Javier Garzás",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "El futuro del Product Manager con IA: 3 escenarios y qué hacer",
+    "enlace": "https://www.youtube.com/watch?v=VNzF3sHYmeA",
+    "descripcion": "🤖 Descarga GRATIS la Guía sobre agentes de IA en 2026 de HubSpot: https://clickhubspot.com/9pay 📕 IRREMPLAZABLE EN LA ERA DE LA IA (cómo volverte la pieza clave de tu equipo cuando el trabajo lo hace la IA): https://javiergarzas.com/libro 📊 El RADAR del IA Product Manager para 2…",
+    "fecha": "2026-12-16T17:00:05+00:00",
+    "imagen": "https://i3.ytimg.com/vi/VNzF3sHYmeA/hqdefault.jpg",
+    "vistas": 1367,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Javier Garzás",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "La IA se está cargando el trabajo en equipo",
+    "enlace": "https://www.youtube.com/watch?v=m1NpnRtbuno",
+    "descripcion": "📕 Mi libro «Irremplazable en la era de la IA» https://javiergarzas.com/libro 📗 Ebook GRATIS «Los métodos que vienen después de Scrum en tiempos de la IA» https://javiergarzas.com/metodologias-despues-de-scrum En mi equipo nos ha pasado varias veces. Dos personas se ponen a resol…",
+    "fecha": "2026-12-14T17:39:21+00:00",
+    "imagen": "https://i2.ytimg.com/vi/m1NpnRtbuno/hqdefault.jpg",
+    "vistas": 1719,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "MoureDev (Brais Moure)",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "Claude Code: 10 trucos para programar mejor",
+    "enlace": "https://www.youtube.com/watch?v=b4vvqyKKX4w",
+    "descripcion": "10 buenas prácticas de Claude Code para conseguir mejor código, gastar menos tokens y repetirte mucho menos. Todas contrastadas con la documentación oficial de Anthropic, y con un extra: cómo dictarle los prompts con /voice. ▶️ Curso completo de Claude Code desde cero (3 horas):…",
+    "fecha": "2026-12-17T09:00:19+00:00",
+    "imagen": "https://i3.ytimg.com/vi/b4vvqyKKX4w/hqdefault.jpg",
+    "vistas": 50109,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "MoureDev (Brais Moure)",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "¿Delegas todo en la IA? Cuidado con esto",
+    "enlace": "https://www.youtube.com/watch?v=yzara1wu-f0",
+    "descripcion": "¿Y si alguien estuviera dando órdenes a tu IA sin que tú lo supieras? Esto es precisamente lo que se ha descubierto en GitLab, una de las plataformas de desarrollo de software más utilizadas del mundo. Como programadores, cada vez delegamos más tareas en la IA. Pero hay algo que…",
+    "fecha": "2026-12-15T15:00:29+00:00",
+    "imagen": "https://i2.ytimg.com/vi/yzara1wu-f0/hqdefault.jpg",
+    "vistas": 45166,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Jon Hernández",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "El hombre que cambió Internet anticipa la próxima revolución de la IA - Jimmy Wales",
+    "enlace": "https://www.youtube.com/watch?v=rg2UpS-rpSA",
+    "descripcion": "● Publi · InfoJobs: Prueba la demo de Viterbit aquí: https://empresas.infojobs.net/soluciones/ats-viterbit-reclutamiento?navOrigen=podcast_jon_viterbit&navOrigen=emCmpExt%7Cpodcast_jon_viterbit&utm_medium=affiliate&utm_source=influencers&utm_campaign=viterbit&utm_content=podcast…",
+    "fecha": "2026-12-17T19:00:37+00:00",
+    "imagen": "https://i3.ytimg.com/vi/rg2UpS-rpSA/hqdefault.jpg",
+    "vistas": 19754,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Jon Hernández",
+    "tipo": "video",
+    "idioma": "es",
+    "titulo": "ChatGPT acaba de cambiar cómo usamos los ordenadores",
+    "enlace": "https://www.youtube.com/watch?v=Xgtec2zWftA",
+    "descripcion": "Apúntate al Maste de IA aquí: https://thebigschool.com/master-ia/?utm_source=jon&utm_medium=youtube&utm_campaign=subida-precio-mia9 ¡Únete al Club de la IA! estar al día, aprender y aplicar la IA, siempre acompañado: https://clubdelaia.com/ Hola a todos, soy Jon Hernández y aquí…",
+    "fecha": "2026-12-15T14:53:19+00:00",
+    "imagen": "https://i1.ytimg.com/vi/Xgtec2zWftA/hqdefault.jpg",
+    "vistas": 326060,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "Anthropic's New Rules for Building 24/7 AI Agents",
+    "enlace": "https://www.youtube.com/watch?v=0GFJIq8QNbY",
+    "descripcion": "Hostinger VPS code NATEHERK for 10% off an annual plan: https://hostinger.com/nateherk10 FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=always-on-agents&sl=yt_always-on-agents My FREE Claude Code mods: https…",
+    "fecha": "2026-12-17T14:09:58+00:00",
+    "imagen": "https://i1.ytimg.com/vi/0GFJIq8QNbY/hqdefault.jpg",
+    "vistas": 39447,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "Claude Can Now Make AI Videos 7x Cheaper Than Seedance",
+    "enlace": "https://www.youtube.com/watch?v=Vqa1avJhcUI",
+    "descripcion": "Code HIGGSGIFT_75 for up to 75% off (Only first 1,000 users): https://higgsfield.ai/ab/phutic FREE prompting skill: https://www.skool.com/ai-automation-society/about?el=muse-video-2&hcategory=youtube-videos&utm_campaign=free-group FREE First Client SOP: https://app.aiautomations…",
+    "fecha": "2026-12-17T04:00:50+00:00",
+    "imagen": "https://i3.ytimg.com/vi/Vqa1avJhcUI/hqdefault.jpg",
+    "vistas": 54676,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "I Told Claude to “Make No Mistakes” 100 Times (It Started Hiding Them)",
+    "enlace": "https://www.youtube.com/watch?v=COi3px3Y33g",
+    "descripcion": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os?utm_source=youtube&utm_medium=organic&utm_content=make-no-mistakes&sl=yt_make-no-mistakes How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=ma…",
+    "fecha": "2026-12-16T14:12:24+00:00",
+    "imagen": "https://i4.ytimg.com/vi/COi3px3Y33g/hqdefault.jpg",
+    "vistas": 22200,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "I Tested ChatGPT's Skydive. What You Need to Know.",
+    "enlace": "https://www.youtube.com/watch?v=eDxivJuAP6k",
+    "descripcion": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=skydive&sl=yt_skydive How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=skydiv…",
+    "fecha": "2026-12-15T15:57:46+00:00",
+    "imagen": "https://i2.ytimg.com/vi/eDxivJuAP6k/hqdefault.jpg",
+    "vistas": 275083,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "The AI Business I'd Start in 2027 With $0",
+    "enlace": "https://www.youtube.com/watch?v=A7vPE_5yWxE",
+    "descripcion": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=ai-services-opportunity-2027&sl=yt_ai-services-opportunity-2027 How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/…",
+    "fecha": "2026-12-14T17:02:39+00:00",
+    "imagen": "https://i2.ytimg.com/vi/A7vPE_5yWxE/hqdefault.jpg",
+    "vistas": 202898,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "15 Mind Blowing Ways to Use Claude in 2027",
+    "enlace": "https://www.youtube.com/watch?v=8ccw0DznyRQ",
+    "descripcion": "6 FREE Clay skills to land your first clients: https://dub.sh/4HTmLIR How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=15-claude-use-cases&hcategory=youtube-videos&utm_campaign=plus-group My FREE resources: ht…",
+    "fecha": "2026-12-13T15:15:57+00:00",
+    "imagen": "https://i1.ytimg.com/vi/8ccw0DznyRQ/hqdefault.jpg",
+    "vistas": 328421,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Nate Herk",
+    "tipo": "video",
+    "idioma": "en",
+    "titulo": "I Tested GPT-6.3 Astra. What You Need to Know.",
+    "enlace": "https://www.youtube.com/watch?v=c8Y0PckYY-s",
+    "descripcion": "Try Higgsfield with Astra: https://higgsfield.ai/ab/tdbybj FREE Scrollcraft Website Design Skill: https://app.aiautomationsociety.ai/optin/scrollcraft/?utm_source=youtube&utm_medium=organic&utm_content=gpt-6-3-astra&sl=yt_gpt-6-3-astra How I built an AI agency from 0 to over $1…",
+    "fecha": "2026-12-11T22:46:48+00:00",
+    "imagen": "https://i4.ytimg.com/vi/c8Y0PckYY-s/hqdefault.jpg",
+    "vistas": 197568,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "\"Cállate cuando hablo\": un streamer trata a la IA como a un empleado al borde del despido y se ha inventado el \"rage prompting\"",
+    "enlace": "https://www.xataka.com/robotica-e-ia/callate-cuando-hablo-streamer-trata-a-ia-como-a-empleado-al-borde-despido-se-ha-inventado-rage-prompting",
+    "descripcion": "Olvídate de pedirle las cosas a la IA de forma educada. Nada de porfavores. Nada de gracias. Sé un déspota, funciona. Lo está demostrando un concoido streamer llamado xQc (12,7 millones de seguidores en Twitch ), que desde hace unos días ha creado una nueva forma de hablar con l…",
+    "fecha": "2026-12-18T11:19:09+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "A día de hoy no se puede quitar el icono de Muse de WhatsApp. Y el truco que circula pone en riesgo tu cuenta",
+    "enlace": "https://www.xataka.com/robotica-e-ia/a-dia-hoy-no-se-puede-quitar-icono-muse-whatsapp-truco-que-circula-pone-riesgo-tu-cuenta",
+    "descripcion": "Está llegando a todos los usuarios y seguramente hayas notado su presencia: el peluche de WhatsApp , esa especie de monigote que aparece en tus conversaciones, es Muse, el nuevo agente de IA de Meta . Si quieres usarlo seguramente te resulte cómodo tenerlo a mano. El problema su…",
+    "fecha": "2026-12-18T10:33:09+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Claude ya puede escribir por ti en casi cualquier app o web: basta con mantener pulsada una tecla y hablar",
+    "enlace": "https://www.xataka.com/robotica-e-ia/claude-puede-escribir-ti-casi-cualquier-app-web-basta-mantener-pulsada-tecla-hablar",
+    "descripcion": "Anthropic presentó este jueves ‘quick write’, una función para su app de escritorio que convierte la voz en texto dentro de casi cualquier otro programa o web que estés viendo en el momento. Todavía está en beta, pero ya está disponible para Mac, Windows, Linux e incluso para aq…",
+    "fecha": "2026-12-18T10:18:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Washington quiere convertir la IA en un nuevo Proyecto Manhattan. Su primer gran obstáculo son las personas que la están creando",
+    "enlace": "https://www.xataka.com/robotica-e-ia/washington-quiere-convertir-ia-nuevo-proyecto-manhattan-su-primer-gran-obstaculo-personas-que-estan-creando",
+    "descripcion": "Entre octubre y noviembre de este año ocurrió algo inédito en los servidores de pruebas de San Francisco. Mientras evaluaban modelos que aún no han salido al mercado, equipos de Anthropic, OpenAI y Google dieron con atajos matemáticos inesperados en algoritmos clásicos como la c…",
+    "fecha": "2026-12-18T10:01:16+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "La IA ya no solo resuelve problemas, también los fabrica: Anthropic publica cientos de posibles descubrimientos biológicos y pone 100 millones para comprobarlos",
+    "enlace": "https://www.xataka.com/investigacion/ia-no-solo-resuelve-problemas-tambien-fabrica-anthropic-publica-cientos-posibles-descubrimientos-biologicos-pone-100-millones-para-comprobarlos",
+    "descripcion": "Mientras nosotros hablábamos de otras cosas, miles de agentes de Claude se han pasado dos meses rebuscando en bases de datos públicas de genomas y estructuras de proteínas. El resultado es un catálogo con \"varios cientos\" de posibles descubrimientos biológicos que todavía no se…",
+    "fecha": "2026-12-18T09:46:05+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "El Apple Watch iba a ser el reloj de Siri. Ahora es el campo de batalla donde ChatGPT, Claude y Grok se disputan tu muñeca",
+    "enlace": "https://www.xataka.com/wearables/apple-watch-iba-a-ser-reloj-siri-ahora-campo-batalla-donde-chatgpt-claude-grok-se-disputan-tu-muneca",
+    "descripcion": "OpenAI ha anunciado la app de ChatGPT para el Apple Watch , con soporte para sus recientes Dots . La novedad llega además con integración nativa con el ecosistema de Apple: ChatGPT también puede conectarse con los contactos, las alarmas, los recordatorios y Home (antes HomeKit )…",
+    "fecha": "2026-12-18T09:35:21+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Han elegido a la IA como el gran avance científico de 2026. El motivo es que en 48 días han puesto patas arriba las matemáticas",
+    "enlace": "https://www.xataka.com/investigacion/han-elegido-a-ia-como-gran-avance-cientifico-2026-motivo-que-48-dias-han-puesto-patas-arriba-matematicas",
+    "descripcion": "La inteligencia artificial está extendiéndose por todo lo que conocemos en nuestro entorno, y ha hecho especial hincapié en el mundo científico al permitirnos crear vacunas personalizadas para tratar el cáncer o incluso resolver problemas a los que ningún humano había podido lle…",
+    "fecha": "2026-12-18T08:06:44+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Los televisores Micro RGB de LG ya tenían millones de colores, pero le faltaba uno: el RGB suma un cuarto diodo cian para 2027",
+    "enlace": "https://www.xataka.com/televisores/televisores-micro-rgb-lg-tenian-millones-colores-le-faltaba-uno-rgb-suma-cuarto-diodo-cian-para-2027",
+    "descripcion": "Toda vía falta dos semanas para el CES 2027 que se celebrará en Las Vegas, pero los fabricantes de televisores ya calientan motores para su cita tecnológica. LG ha presentado el Quad Color Micro RGB AI, MRGB99 para los amigos. El nuevo modelo que presentará la marca, además de u…",
+    "fecha": "2026-12-18T07:47:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "El dueño de Parquesur tiene una idea: rastrear lo que llevas puesto con IA para subir su alquiler y sus ventas",
+    "enlace": "https://www.xataka.com/magnet/dueno-parquesur-tiene-idea-rastrear-que-llevas-puesto-ia-para-subir-su-alquiler-sus-ventas",
+    "descripcion": "Ir de compras ya deja desde hace años un rastro en el móvil, en la tarjeta de fidelidad y en el wifi gratuito (si te conectas). Ahora también dejará un patrón de colores y formas. Westfield Group, el nuevo nombre de Unibail-Rodamco-Westfield desde el 1 de diciembre , explotará l…",
+    "fecha": "2026-12-18T07:01:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Mistral se ha aliado con NVIDIA para competir con China en la IA abierta: los NemoChonks quieren hacer más con menos",
+    "enlace": "https://www.xataka.com/robotica-e-ia/mistral-se-ha-aliado-nvidia-para-competir-china-ia-abierta-nemochonks-apuestan-hacer",
+    "descripcion": "Europa tiene un problema en la carrera de la inteligencia artificial: buena parte de los modelos más destacados se desarrollan fuera de sus fronteras. Basta con echar un vistazo a los datos de Epoch AI recogidos en el informe AI Index 2026 de la Universidad de Stanford . Estados…",
+    "fecha": "2026-12-17T20:32:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Tener un mayordomo siempre me ha parecido cosa de ricos. Ahora tengo tres en el móvil y dos me salen gratis",
+    "enlace": "https://www.xataka.com/robotica-e-ia/instinct-dots-muse-cara-a-cara-asi-agentes-ia-que-quieren-hacer-recados-ti",
+    "descripcion": "La IA ha ido evolucionando desde la primera ventana de chat a la que le hacíamos preguntas a toda una amalgama de herramientas capaces de crear cualquier cosa. Y los agentes de IA son uno de los derivados más prácticos en la rutina diaria, porque pueden encargarse de tareas en s…",
+    "fecha": "2026-12-17T16:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Xataka",
+    "tipo": "noticia",
+    "idioma": "es",
+    "titulo": "Ana Valdivia, investigadora de Oxford, alerta sobre los centros de datos de Aragón: \"Tenemos que poner en cuestión cuántos realmente necesitamos\"",
+    "enlace": "https://www.xataka.com/energia/ana-valdivia-investigadora-oxford-alerta-centros-datos-aragon-tenemos-que-poner-cuestion-cuantos-realmente-necesitamos",
+    "descripcion": "La inteligencia artificial tiene una dirección física. Son enormes edificios, plagados de servidores que se alimentan vorazmente de electricidad y consumen agua para sus sistemas de refrigeración. Tanto que su crecimiento empieza a suscitar una pregunta incómoda: ¿contamos con l…",
+    "fecha": "2026-12-17T15:41:26+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Global post-election report",
+    "enlace": "https://openai.com/index/global-post-election-report",
+    "descripcion": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+    "fecha": "2026-12-17T17:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "PerfectTed is making AI everyone’s advantage",
+    "enlace": "https://openai.com/business/customer-stories/perfectted",
+    "descripcion": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+    "fecha": "2026-12-17T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How Deutsche Telekom turns conversation into connection",
+    "enlace": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "descripcion": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+    "fecha": "2026-12-16T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How Brex is testing Daybreak to speed up security reviews",
+    "enlace": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "descripcion": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
+    "fecha": "2026-12-16T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "The judgement bubble",
+    "enlace": "https://openai.com/index/the-judgement-bubble",
+    "descripcion": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+    "fecha": "2026-12-15T18:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Dynamic Weird Machine Programming",
+    "enlace": "https://openai.com/index/dynamic-weird-machine-programming",
+    "descripcion": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+    "fecha": "2026-12-15T18:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "AI use is accelerating. So is the gap between companies.",
+    "enlace": "https://openai.com/index/enterprise-ai-in-2027",
+    "descripcion": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+    "fecha": "2026-12-15T06:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How Meesho lets AI clear low-risk pull requests",
+    "enlace": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "descripcion": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+    "fecha": "2026-12-15T08:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+    "enlace": "https://openai.com/index/norad-tracks-santa-2026",
+    "descripcion": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+    "fecha": "2026-12-14T20:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Meet Skydive",
+    "enlace": "https://openai.com/index/meet-skydive",
+    "descripcion": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+    "fecha": "2026-12-14T18:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Preserving human understanding in the age of superintelligence",
+    "enlace": "https://openai.com/index/preserving-human-understanding",
+    "descripcion": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+    "fecha": "2026-12-14T12:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Is insurance the answer?",
+    "enlace": "https://openai.com/index/is-insurance-the-answer",
+    "descripcion": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+    "fecha": "2026-12-14T18:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How teams across MIXI build software with Codex",
+    "enlace": "https://openai.com/business/customer-stories/mixi-codex",
+    "descripcion": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+    "fecha": "2026-12-14T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "enlace": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "descripcion": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+    "fecha": "2026-12-14T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "OpenAI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Ollive AI keeps agents in check with the Decisions API and Codex",
+    "enlace": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+    "descripcion": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+    "fecha": "2026-12-14T00:00:00+00:00",
+    "imagen": null,
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Introducing EmbeddingGemma for Biomedicine",
+    "enlace": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "descripcion": "EmbeddingGemma for Biomedicine",
+    "fecha": "2026-12-17T17:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__Embedd.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+    "enlace": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "descripcion": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+    "fecha": "2026-12-17T17:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784.max-600x600.format-webp_7tnTmM5.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "What artists taught us about creative tools in 2026",
+    "enlace": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+    "descripcion": "Scrolling collage of various artistic works",
+    "fecha": "2026-12-17T14:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_thumbnail.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Advancing frontier cyber defense with Gemini Titanium",
+    "enlace": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "descripcion": "Gemini Titanium logo on a metallic blue background",
+    "fecha": "2026-12-16T16:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "A more helpful creative agent in Google Flow",
+    "enlace": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "descripcion": "a video showing the flow launch film",
+    "fecha": "2026-12-15T18:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How Gemini 4 is helping scientists accelerate their research",
+    "enlace": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "descripcion": "Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.",
+    "fecha": "2026-12-15T17:30:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__1.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "How scientists really use AI, according to new data",
+    "enlace": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "descripcion": "Dark blue graphic with a glowing mesh of connected dots and the text “Google AI & Economy. AI in Science: Early insights.”",
+    "fecha": "2026-12-15T15:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_Hero-ais-dark.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Google AI",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "3 things we learned from 60 million AI interactions",
+    "enlace": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+    "descripcion": "Text \"AI & Economy ATLAS v2.0 2026\" over a wireframe globe shape. At the top right is the Google G",
+    "fecha": "2026-12-15T14:00:00+00:00",
+    "imagen": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_Hero-atlas-2.0-dark.max-600x600.format-webp.webp",
+    "vistas": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Anthropic",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Advancing the Model Hardware Standard with Arm",
+    "enlace": "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "descripcion": "",
+    "fecha": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Anthropic",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+    "enlace": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    "descripcion": "",
+    "fecha": null,
+    "semana": "2026-12-18"
+  },
+  {
+    "fuente": "Anthropic",
+    "tipo": "blog",
+    "idioma": "en",
+    "titulo": "Policy principles for embedding independent evaluators in frontier AI companies",
+    "enlace": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "descripcion": "",
+    "fecha": null,
+    "semana": "2026-12-18"
   }
 ]
