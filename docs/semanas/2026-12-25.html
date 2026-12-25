@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src https:; script-src 'self'; connect-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Semana del 25 de diciembre de 2026 · Biblioteca IA</title>
+  <link rel="stylesheet" href="../estilos.css">
+  
+  <style>
+    body:has(#f-todas:checked) label[for="f-todas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-todas:checked) label[for="f-todas"] span { color: #fff; }
+    
+    body:has(#f-anthropic:checked) label[for="f-anthropic"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-anthropic:checked) label[for="f-anthropic"] span { color: #fff; }
+    body:has(#f-anthropic:checked) .tarjeta:not(.c-anthropic) { display: none; }
+    body:has(#f-anthropic:checked) .semana:not(:has(.c-anthropic)) { display: none; }
+    
+    body:has(#f-openai:checked) label[for="f-openai"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-openai:checked) label[for="f-openai"] span { color: #fff; }
+    body:has(#f-openai:checked) .tarjeta:not(.c-openai) { display: none; }
+    body:has(#f-openai:checked) .semana:not(:has(.c-openai)) { display: none; }
+    
+    body:has(#f-google:checked) label[for="f-google"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-google:checked) label[for="f-google"] span { color: #fff; }
+    body:has(#f-google:checked) .tarjeta:not(.c-google) { display: none; }
+    body:has(#f-google:checked) .semana:not(:has(.c-google)) { display: none; }
+    
+    body:has(#f-nuevas:checked) label[for="f-nuevas"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-nuevas:checked) label[for="f-nuevas"] span { color: #fff; }
+    body:has(#f-nuevas:checked) .tarjeta:not(.c-nuevas) { display: none; }
+    body:has(#f-nuevas:checked) .semana:not(:has(.c-nuevas)) { display: none; }
+    
+    body:has(#f-ciberseguridad:checked) label[for="f-ciberseguridad"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-ciberseguridad:checked) label[for="f-ciberseguridad"] span { color: #fff; }
+    body:has(#f-ciberseguridad:checked) .tarjeta:not(.c-ciberseguridad) { display: none; }
+    body:has(#f-ciberseguridad:checked) .semana:not(:has(.c-ciberseguridad)) { display: none; }
+    
+    body:has(#f-programacion:checked) label[for="f-programacion"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-programacion:checked) label[for="f-programacion"] span { color: #fff; }
+    body:has(#f-programacion:checked) .tarjeta:not(.c-programacion) { display: none; }
+    body:has(#f-programacion:checked) .semana:not(:has(.c-programacion)) { display: none; }
+    
+    body:has(#f-agentes:checked) label[for="f-agentes"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-agentes:checked) label[for="f-agentes"] span { color: #fff; }
+    body:has(#f-agentes:checked) .tarjeta:not(.c-agentes) { display: none; }
+    body:has(#f-agentes:checked) .semana:not(:has(.c-agentes)) { display: none; }
+    
+    body:has(#f-multimedia:checked) label[for="f-multimedia"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-multimedia:checked) label[for="f-multimedia"] span { color: #fff; }
+    body:has(#f-multimedia:checked) .tarjeta:not(.c-multimedia) { display: none; }
+    body:has(#f-multimedia:checked) .semana:not(:has(.c-multimedia)) { display: none; }
+    
+    body:has(#f-tutoriales:checked) label[for="f-tutoriales"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-tutoriales:checked) label[for="f-tutoriales"] span { color: #fff; }
+    body:has(#f-tutoriales:checked) .tarjeta:not(.c-tutoriales) { display: none; }
+    body:has(#f-tutoriales:checked) .semana:not(:has(.c-tutoriales)) { display: none; }
+    
+    body:has(#f-etica:checked) label[for="f-etica"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-etica:checked) label[for="f-etica"] span { color: #fff; }
+    body:has(#f-etica:checked) .tarjeta:not(.c-etica) { display: none; }
+    body:has(#f-etica:checked) .semana:not(:has(.c-etica)) { display: none; }
+    
+    body:has(#f-otros:checked) label[for="f-otros"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    body:has(#f-otros:checked) label[for="f-otros"] span { color: #fff; }
+    body:has(#f-otros:checked) .tarjeta:not(.c-otros) { display: none; }
+    body:has(#f-otros:checked) .semana:not(:has(.c-otros)) { display: none; }
+    
+  </style>
+  
+  <script src="../app.js" defer data-raiz="../"></script>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1>Biblioteca IA</h1>
+      <p>Novedades sobre herramientas de inteligencia artificial · se actualiza cada viernes</p>
+      <nav class="menu" aria-label="Secciones">
+        <a href="../index.html">Esta semana</a>
+        <a href="../archivo.html" aria-current="page">Archivo</a>
+        <a href="../favoritos.html">★ Favoritos <span id="num-favoritos"></span></a>
+        <input id="buscador" class="oculto" type="search" placeholder="Buscar en todas las novedades…" aria-label="Buscar en todas las novedades" maxlength="80" autocomplete="off">
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <section id="resultados" class="lista oculto" aria-live="polite">
+      <h2 id="resultados-titulo">Resultados</h2>
+      <ul id="resultados-lista"></ul>
+    </section>
+
+    <div id="contenido">
+    
+      
+      <input class="filtro" type="radio" name="filtro" id="f-todas" checked>
+      
+      <input class="filtro" type="radio" name="filtro" id="f-anthropic">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-openai">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-google">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-nuevas">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-ciberseguridad">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-programacion">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-agentes">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-multimedia">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-etica">
+      
+      <input class="filtro" type="radio" name="filtro" id="f-otros">
+      
+      <nav class="categorias" aria-label="Categorías">
+        <label for="f-todas">Todas<span>38</span></label>
+        
+        <label for="f-anthropic">Todo Anthropic<span>11</span></label>
+        
+        <label for="f-openai">OpenAI<span>18</span></label>
+        
+        <label for="f-google">Google y Gemini<span>3</span></label>
+        
+        <label for="f-nuevas">Nuevas IA<span>6</span></label>
+        
+        <label for="f-ciberseguridad">Ciberseguridad e IA<span>1</span></label>
+        
+        <label for="f-programacion">Programación con IA<span>5</span></label>
+        
+        <label for="f-agentes">Agentes y automatización<span>2</span></label>
+        
+        <label for="f-multimedia">Imagen, vídeo y audio<span>1</span></label>
+        
+        <label for="f-etica">Ética y regulación<span>2</span></label>
+        
+        <label for="f-otros">Otros<span>3</span></label>
+        
+      </nav>
+      
+
+      
+
+      
+      <section class="semana">
+        <h2>Semana del 25 de diciembre de 2026</h2>
+        <div class="rejilla">
+          <article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=tQfzIHSw2ds" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/tQfzIHSw2ds/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=tQfzIHSw2ds" target="_blank" rel="noopener noreferrer">I Had Opus 5.6 Build Me the Same Game at Every Effort Level</a></h3>
+    <p class="meta">Nate Herk · Inglés · 24 de diciembre de 2026</p>
+    <p class="desc">FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-56-ski&amp;sl=yt_opus-56-ski How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?e…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=tQfzIHSw2ds" data-titulo="I Had Opus 5.6 Build Me the Same Game at Every Effort Level" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic c-programacion">
+  <a class="imagen" href="https://www.youtube.com/watch?v=vtI-k9Zt_LI" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/vtI-k9Zt_LI/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span><span class="etiqueta">Programación con IA</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=vtI-k9Zt_LI" target="_blank" rel="noopener noreferrer">Claude Code&#39;s Creator Just Revealed How He ACTUALLY Uses It</a></h3>
+    <p class="meta">Nate Herk · Inglés · 23 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=boris-how-he-uses-claude&amp;sl=yt_boris-how-he-uses-claude How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=vtI-k9Zt_LI" data-titulo="Claude Code&#39;s Creator Just Revealed How He ACTUALLY Uses It" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/79WJ0YNDY6E/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener noreferrer">Stop Building Claude Skills. Run Skill Loops Instead.</a></h3>
+    <p class="meta">Nate Herk · Inglés · 23 de diciembre de 2026</p>
+    <p class="desc">FREE Skill Loop skill: https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&amp;el=skill-loop&amp;hcategory=youtube-videos&amp;utm_campaign=free-group FREE Discovery Call Cheat Sheet: https://app.aiautomationsociety.ai/optin/discovery-call-cheat…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=79WJ0YNDY6E" data-titulo="Stop Building Claude Skills. Run Skill Loops Instead." data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-programacion">
+  <a class="imagen" href="https://www.youtube.com/watch?v=9yi9JnnXxto" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/9yi9JnnXxto/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Programación con IA</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=9yi9JnnXxto" target="_blank" rel="noopener noreferrer">Crisis en la programación: ¿Por qué todo el mundo quiere dejarlo?</a></h3>
+    <p class="meta">MoureDev (Brais Moure) · Español · 23 de diciembre de 2026</p>
+    <p class="desc">La IA, el mercado laboral y el ruido constante han llenado de pesimismo el desarrollo de software. Hablemos claro de lo que está pasando y de qué puedes hacer si has perdido la ilusión por programar. ━━━━━━━━━━━━━━━━━━━━━━━━ 🚀 MOUREDEV PRO - Mi campus de estudiantes ━━━━━━━━━━━━…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=9yi9JnnXxto" data-titulo="Crisis en la programación: ¿Por qué todo el mundo quiere dejarlo?" data-fuente="MoureDev (Brais Moure)">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-otros">
+  <a class="imagen" href="https://www.youtube.com/watch?v=A8k2EpvanGU" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/A8k2EpvanGU/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Otros</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=A8k2EpvanGU" target="_blank" rel="noopener noreferrer">Por qué repetir PROMPTS frena tu proyecto: Loop Engineering</a></h3>
+    <p class="meta">Javier Garzás · Español · 23 de diciembre de 2026</p>
+    <p class="desc">🔥 Únete a la comunidad IÁgil. Más de 500 profesionales compartimos cómo aplicamos la IA a la gestión de proyectos, el producto digital y la ingeniería del software. https://javiergarzas.com/comunidadiagil 📕 Mi libro «Irremplazable en la era de la IA» https://javiergarzas.com/lib…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=A8k2EpvanGU" data-titulo="Por qué repetir PROMPTS frena tu proyecto: Loop Engineering" data-fuente="Javier Garzás">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=8_wWWs3omTs" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/8_wWWs3omTs/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=8_wWWs3omTs" target="_blank" rel="noopener noreferrer">He dejado que una IA dirija mi vida: Claude + Home Assistant</a></h3>
+    <p class="meta">El Test de Turing · Español · 23 de diciembre de 2026</p>
+    <p class="desc">🔥EPISODIO 185🔥 En este episodio Álvaro cuenta cómo le ha dado los mandos de su vida a una inteligencia artificial y qué ha pasado. Claude y Home Assistant, en un mini PC de 199 €, deciden cuándo se carga el coche, qué hacer con la luz que sobra de las placas, qué come cada día y…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=8_wWWs3omTs" data-titulo="He dejado que una IA dirija mi vida: Claude + Home Assistant" data-fuente="El Test de Turing">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-programacion">
+  <a class="imagen" href="https://www.youtube.com/watch?v=XuCgseUB3sc" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/XuCgseUB3sc/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Programación con IA</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=XuCgseUB3sc" target="_blank" rel="noopener noreferrer">La IA ya programa tan bien como yo. ¿Cuánto tiempo nos queda a los programadores?</a></h3>
+    <p class="meta">Jon Hernández · Español · 22 de diciembre de 2026</p>
+    <p class="desc">● Publi · InfoJobs: Prueba la demo de Viterbit aquí: https://empresas.infojobs.net/soluciones/ats-viterbit-reclutamiento?navOrigen=podcast_jon_viterbit&amp;navOrigen=emCmpExt%7Cpodcast_jon_viterbit&amp;utm_medium=affiliate&amp;utm_source=influencers&amp;utm_campaign=viterbit&amp;utm_content=podcast…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=XuCgseUB3sc" data-titulo="La IA ya programa tan bien como yo. ¿Cuánto tiempo nos queda a los programadores?" data-fuente="Jon Hernández">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-otros">
+  <a class="imagen" href="https://www.youtube.com/watch?v=03DsuW_Ucek" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/03DsuW_Ucek/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Otros</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=03DsuW_Ucek" target="_blank" rel="noopener noreferrer">La ola de hackeos: ¿culpa de la IA o de las empresas?</a></h3>
+    <p class="meta">MoureDev (Brais Moure) · Español · 22 de diciembre de 2026</p>
+    <p class="desc">Más de 20 ciberataques en una semana solo en España, dentro de una oleada a nivel mundial. Redsys, Hacienda, Renfe, Booking… ¿Es culpa de la IA? Hablemos de qué ha pasado de verdad, de quién es la responsabilidad, si el código generado con IA nos hace más vulnerables, qué podemo…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=03DsuW_Ucek" data-titulo="La ola de hackeos: ¿culpa de la IA o de las empresas?" data-fuente="MoureDev (Brais Moure)">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=e_7gMyGeM1Q" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/e_7gMyGeM1Q/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=e_7gMyGeM1Q" target="_blank" rel="noopener noreferrer">I Tested Opus 5.6. What You Need to Know.</a></h3>
+    <p class="meta">Nate Herk · Inglés · 22 de diciembre de 2026</p>
+    <p class="desc">Sign up for Higgsfied and get 7 FREE days of Muse 2: https://higgsfield.ai/ab/hhpjmt FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-5-6-tested&amp;sl=yt_opus-5-6-tested How I built an AI agency…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=e_7gMyGeM1Q" data-titulo="I Tested Opus 5.6. What You Need to Know." data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen" href="https://www.youtube.com/watch?v=4dgCIiKzS8Q" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/4dgCIiKzS8Q/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=4dgCIiKzS8Q" target="_blank" rel="noopener noreferrer">Claude Just Revealed How They ACTUALLY Use Opus 5.6</a></h3>
+    <p class="meta">Nate Herk · Inglés · 22 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-5-6-guide&amp;sl=yt_opus-5-6-guide How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=opus-…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=4dgCIiKzS8Q" data-titulo="Claude Just Revealed How They ACTUALLY Use Opus 5.6" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-google c-nuevas">
+  <a class="imagen" href="https://www.youtube.com/watch?v=8QARK6c7yR4" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/8QARK6c7yR4/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Google y Gemini</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=8QARK6c7yR4" target="_blank" rel="noopener noreferrer">NOTICIAS IA: Gemini Titanium, el nuevo modelo de Google que no podrás probar</a></h3>
+    <p class="meta">Jon Hernández · Español · 21 de diciembre de 2026</p>
+    <p class="desc">● Publi · Smart CRM AI GRATIS de HubSpot aquí: https://clickhubspot.com/x9yj Participa en el Sorteo de 2 Codex Micro: https://clubdelaia.com/sorteo-codex-micro/ ¡Únete al Club de la IA! estar al día, aprender y aplicar la IA, siempre acompañado: https://clubdelaia.com/ ¡Buenas a…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=8QARK6c7yR4" data-titulo="NOTICIAS IA: Gemini Titanium, el nuevo modelo de Google que no podrás probar" data-fuente="Jon Hernández">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-etica">
+  <a class="imagen" href="https://www.youtube.com/watch?v=vcIk4zXtHKg" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/vcIk4zXtHKg/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Ética y regulación</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=vcIk4zXtHKg" target="_blank" rel="noopener noreferrer">Future of Jobs 2027</a></h3>
+    <p class="meta">Tina Huang · Inglés · 20 de diciembre de 2026</p>
+    <p class="desc">Claim your free $5 on Crusoe Intelligence Foundry today 👉https://console.crusoecloud.com/request-foundry?utm_source=tinahuang&amp;utm_medium=influencer&amp;utm_campaign=mi-su-credits In this video I go through the future of jobs in 2027. Free video companion 👉 https://resource.lonelyoct…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=vcIk4zXtHKg" data-titulo="Future of Jobs 2027" data-fuente="Tina Huang">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-etica">
+  <a class="imagen" href="https://www.youtube.com/watch?v=xrNpxpGz_os" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/xrNpxpGz_os/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Ética y regulación</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=xrNpxpGz_os" target="_blank" rel="noopener noreferrer">I Tested 7 Github Repos the FBI Wishes It Could Ban</a></h3>
+    <p class="meta">Nate Herk · Inglés · 20 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=github-repos-fbi&amp;sl=yt_github-repos-fbi How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=g…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=xrNpxpGz_os" data-titulo="I Tested 7 Github Repos the FBI Wishes It Could Ban" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic c-nuevas">
+  <a class="imagen" href="https://www.youtube.com/watch?v=9WxDKVf3DWY" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/9WxDKVf3DWY/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">Todo Anthropic</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=9WxDKVf3DWY" target="_blank" rel="noopener noreferrer">I&#39;m Begging You To Start Using Claude&#39;s New Projects</a></h3>
+    <p class="meta">Nate Herk · Inglés · 19 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=claude-projects&amp;sl=yt_claude-projects How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=cla…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=9WxDKVf3DWY" data-titulo="I&#39;m Begging You To Start Using Claude&#39;s New Projects" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen" href="https://www.youtube.com/watch?v=cBf_vImVP10" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://i.ytimg.com/vi/cBf_vImVP10/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Vídeo</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://www.youtube.com/watch?v=cBf_vImVP10" target="_blank" rel="noopener noreferrer">OpenAI Just Changed How We Use AI Forever</a></h3>
+    <p class="meta">Nate Herk · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=2026-12-18-gpt-live-1-2&amp;sl=yt_2026-12-18-gpt-live-1-2 How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-p…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.youtube.com/watch?v=cBf_vImVP10" data-titulo="OpenAI Just Changed How We Use AI Forever" data-fuente="Nate Herk">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-otros">
+  <a class="imagen sin-imagen" href="https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Xataka
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Noticia</span>
+      <span class="etiqueta">Otros</span>
+    </div>
+    <h3><a href="https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas" target="_blank" rel="noopener noreferrer">La IA ha entrado de lleno en los despachos de abogados: &#34;En hacer un burofax tardo cinco minutos y antes eran horas&#34;</a></h3>
+    <p class="meta">Xataka · Español · 25 de diciembre de 2026</p>
+    <p class="desc">Desde hace tiempo, los juristas que habitan el proceloso mundo de la IA lo venían avisando: el derecho es un área ideal para esta tecnología. Lo es la programación, lo son las matemáticas, que son disciplinas acotadas por reglas fijas. ¿Pero el derecho? En realidad, el ámbito ju…</p>
+    <div class="acciones">
+      
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas" data-titulo="La IA ha entrado de lleno en los despachos de abogados: &#34;En hacer un burofax tardo cinco minutos y antes eran horas&#34;" data-fuente="Xataka">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen sin-imagen" href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Anthropic
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">Updating Claude’s constitution</a></h3>
+    <p class="meta">Anthropic · Inglés</p>
+    <p class="desc">We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fupdating-claudes-constitution" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.anthropic.com/news/updating-claudes-constitution" data-titulo="Updating Claude’s constitution" data-fuente="Anthropic">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen sin-imagen" href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Anthropic
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer">Piloting a speed limit on AI self-improvement</a></h3>
+    <p class="meta">Anthropic · Inglés</p>
+    
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fpiloting-a-speed-limit" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.anthropic.com/news/piloting-a-speed-limit" data-titulo="Piloting a speed limit on AI self-improvement" data-fuente="Anthropic">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic">
+  <a class="imagen sin-imagen" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    Anthropic
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Todo Anthropic</span>
+    </div>
+    <h3><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">Expanding our safeguards on AI research</a></h3>
+    <p class="meta">Anthropic · Inglés</p>
+    
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fexpanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://www.anthropic.com/news/expanding-safeguards-ai-research" data-titulo="Expanding our safeguards on AI research" data-fuente="Anthropic">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/animating-worlds" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/animating-worlds" target="_blank" rel="noopener noreferrer">Animating worlds</a></h3>
+    <p class="meta">OpenAI · Inglés · 23 de diciembre de 2026</p>
+    <p class="desc">A deeper preview of how artists can use AI to create and refine fully editable animations.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fanimating-worlds" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/animating-worlds" data-titulo="Animating worlds" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-anthropic c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/surprising-agent-behavior-in-eim1" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Todo Anthropic</span><span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/surprising-agent-behavior-in-eim1" target="_blank" rel="noopener noreferrer">A Sonnet for Another Machine</a></h3>
+    <p class="meta">OpenAI · Inglés · 23 de diciembre de 2026</p>
+    <p class="desc">OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fsurprising-agent-behavior-in-eim1" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/surprising-agent-behavior-in-eim1" data-titulo="A Sonnet for Another Machine" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-nuevas">
+  <a class="imagen sin-imagen" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener noreferrer">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</a></h3>
+    <p class="meta">OpenAI · Inglés · 22 de diciembre de 2026</p>
+    <p class="desc">Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fchatgpt-financial-services-updates" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/chatgpt-financial-services-updates" data-titulo="The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/openai-safety-cases-update" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/openai-safety-cases-update" target="_blank" rel="noopener noreferrer">An update on OpenAI’s approach to safety cases</a></h3>
+    <p class="meta">OpenAI · Inglés · 22 de diciembre de 2026</p>
+    <p class="desc">OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fopenai-safety-cases-update" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/openai-safety-cases-update" data-titulo="An update on OpenAI’s approach to safety cases" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/opening-an-openai-office-in-canada" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/opening-an-openai-office-in-canada" target="_blank" rel="noopener noreferrer">Opening an OpenAI Office in Canada</a></h3>
+    <p class="meta">OpenAI · Inglés · 22 de diciembre de 2026</p>
+    <p class="desc">OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fopening-an-openai-office-in-canada" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/opening-an-openai-office-in-canada" data-titulo="Opening an OpenAI Office in Canada" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-google">
+  <a class="imagen" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-.max-600x600.format-webp.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Google y Gemini</span>
+    </div>
+    <h3><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener noreferrer">70 of our most helpful tips and prompts of 2026</a></h3>
+    <p class="meta">Google AI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fai%2Fgoogle-ai-tips-2026%2F" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" data-titulo="70 of our most helpful tips and prompts of 2026" data-fuente="Google AI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-nuevas">
+  <a class="imagen sin-imagen" href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Nuevas IA</span>
+    </div>
+    <h3><a href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">Introducing OpenAI Voyager</a></h3>
+    <p class="meta">OpenAI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fvoyager" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/voyager" data-titulo="Introducing OpenAI Voyager" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener noreferrer">GPT-Ada helps physicists make progress on decades-old problems</a></h3>
+    <p class="meta">OpenAI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fgpt-ada-physics" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/gpt-ada-physics" data-titulo="GPT-Ada helps physicists make progress on decades-old problems" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener noreferrer">The next generation of game development</a></h3>
+    <p class="meta">OpenAI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fnext-generation-game-development" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/next-generation-game-development" data-titulo="The next generation of game development" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Hebbia gets the right answer in 40% fewer steps with GPT-6.3</a></h3>
+    <p class="meta">OpenAI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Fbusiness%2Fcustomer-stories%2Fhebbia-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" data-titulo="Hebbia gets the right answer in 40% fewer steps with GPT-6.3" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-nuevas c-ciberseguridad">
+  <a class="imagen sin-imagen" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Nuevas IA</span><span class="etiqueta">Ciberseguridad e IA</span>
+    </div>
+    <h3><a href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer">Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak</a></h3>
+    <p class="meta">OpenAI · Inglés · 21 de diciembre de 2026</p>
+    <p class="desc">Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fintroducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/introducing-gpt-6-2-cyber" data-titulo="Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-google c-agentes">
+  <a class="imagen" href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero.max-600x600.format-webp.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">Google y Gemini</span><span class="etiqueta">Agentes y automatización</span>
+    </div>
+    <h3><a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener noreferrer">Google’s 2026 year in review: Research breakthroughs for the agentic era</a></h3>
+    <p class="meta">Google AI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fai%2F2026-google-year-in-review%2F" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" data-titulo="Google’s 2026 year in review: Research breakthroughs for the agentic era" data-fuente="Google AI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-agentes">
+  <a class="imagen sin-imagen" href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Agentes y automatización</span>
+    </div>
+    <h3><a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener noreferrer">Staying in the loop: Measuring human oversight of agent-mediated AI research</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fhuman-oversight-of-ai-research" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/human-oversight-of-ai-research" data-titulo="Staying in the loop: Measuring human oversight of agent-mediated AI research" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/how-we-built-intelligent-ui" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/how-we-built-intelligent-ui" target="_blank" rel="noopener noreferrer">How we built Intelligent UI in ChatGPT</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fhow-we-built-intelligent-ui" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/how-we-built-intelligent-ui" data-titulo="How we built Intelligent UI in ChatGPT" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-nuevas c-multimedia">
+  <a class="imagen sin-imagen" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Nuevas IA</span><span class="etiqueta">Imagen, vídeo y audio</span>
+    </div>
+    <h3><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">Introducing GPT-Live-1.2 with full-duplex video</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fintroducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/introducing-gpt-live-1-2" data-titulo="Introducing GPT-Live-1.2 with full-duplex video" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-programacion">
+  <a class="imagen sin-imagen" href="https://openai.com/business/customer-stories/qodo" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Programación con IA</span>
+    </div>
+    <h3><a href="https://openai.com/business/customer-stories/qodo" target="_blank" rel="noopener noreferrer">Qodo reviews code 1.5x as fast with 50% fewer tokens</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Fbusiness%2Fcustomer-stories%2Fqodo" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/business/customer-stories/qodo" data-titulo="Qodo reviews code 1.5x as fast with 50% fewer tokens" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/market-beyond-your-means" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/market-beyond-your-means" target="_blank" rel="noopener noreferrer">Market beyond your means</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Fmarket-beyond-your-means" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/market-beyond-your-means" data-titulo="Market beyond your means" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai c-programacion">
+  <a class="imagen sin-imagen" href="https://openai.com/business/customer-stories/abundance-wealth-counselors" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span><span class="etiqueta">Programación con IA</span>
+    </div>
+    <h3><a href="https://openai.com/business/customer-stories/abundance-wealth-counselors" target="_blank" rel="noopener noreferrer">How a small wealth firm puts ChatGPT, Codex, and dots to work</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Fbusiness%2Fcustomer-stories%2Fabundance-wealth-counselors" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/business/customer-stories/abundance-wealth-counselors" data-titulo="How a small wealth firm puts ChatGPT, Codex, and dots to work" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article><article class="tarjeta c-openai">
+  <a class="imagen sin-imagen" href="https://openai.com/index/faster-inference-with-etched" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    OpenAI
+  </a>
+  <div class="cuerpo">
+    <div class="etiquetas">
+      <span class="etiqueta tipo">Blog oficial</span>
+      <span class="etiqueta">OpenAI</span>
+    </div>
+    <h3><a href="https://openai.com/index/faster-inference-with-etched" target="_blank" rel="noopener noreferrer">From better models to faster inference with Etched</a></h3>
+    <p class="meta">OpenAI · Inglés · 18 de diciembre de 2026</p>
+    <p class="desc">OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.</p>
+    <div class="acciones">
+      <a class="traducir" href="https://translate.google.com/translate?sl=en&amp;tl=es&amp;u=https%3A%2F%2Fopenai.com%2Findex%2Ffaster-inference-with-etched" target="_blank" rel="noopener noreferrer">Traducir</a>
+      <button class="estrella oculto" type="button" aria-pressed="false" data-enlace="https://openai.com/index/faster-inference-with-etched" data-titulo="From better models to faster inference with Etched" data-fuente="OpenAI">☆</button>
+    </div>
+  </div>
+</article>
+        </div>
+      </section>
+      
+    
+    </div>
+  </div>
+</body>
+</html>
